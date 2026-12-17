@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha dos Dados</title>
+<meta name="claude:search" content="Site educacional que ensina dados para crianças numa trilha ilustrada com o mascote Dadinho. O mapa da trilha é o menu e cada parada abre sozinha, com atividades interativas: o que é um dado, perguntar e coletar com risquinhos, organizar em tabela, contar e comparar (moda) e gráficos de barras e pictogramas. Visual infantil colorido, claro, em azul, amarelo e coral.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--sky:#3fb8f5;--sky2:#d9f1fd;--sun:#ffd23f;--coral:#ff5d5d;--grass:#5cc66b;--ink:#1d2b53;--soft:#5a6787;--bg:#ffffff;--card:#f4f9ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,54px)}h2{font-size:clamp(30px,4.5vw,44px)}h3{font-size:24px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 18px;font-weight:800}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sky);color:#fff}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;max-width:1180px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Baloo 2",sans-serif;color:#fff;text-decoration:none}
+.nav nav{display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:#fff;font-weight:800;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:center;max-width:1180px;margin:0 auto;padding:18px 18px 0}
+.hero p{font-size:19px;max-width:30em;margin:0 0 22px}
+.go{background:var(--sun);color:var(--ink);font-size:19px;padding:12px 26px;box-shadow:0 5px 0 #d9a800}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a800}
+.map{width:100%;height:auto;display:block}
+@media(max-width:820px){.hero{grid-template-columns:1fr}.nav nav{display:none}}
+</style>
+<header class="top">
+  <div class="nav">
+    <a class="logo" href="#inicio">
+      <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#fff" stroke="#1d2b53" stroke-width="3"/><circle cx="14" cy="17" r="3" fill="#1d2b53"/><circle cx="26" cy="17" r="3" fill="#1d2b53"/><path d="M13 25q7 6 14 0" stroke="#1d2b53" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      Trilha dos Dados
+    </a>
+    <nav><a href="#inicio">Mapa da trilha</a><a href="#adultos">Para pais e professores</a></nav>
+  </div>
+  <div class="hero" id="inicio">
+    <div>
+      <h1>Vamos aprender a pensar com dados!</h1>
+      <p>Siga a trilha com o Dadinho. Em cada parada tem uma descoberta, um desafio e uma estrela para ganhar.</p>
+      <a href="#parada-1"><button class="go" type="button" tabindex="-1">Começar a trilha</button></a>
+    </div>
+    <svg class="map" id="trilha" viewBox="0 0 620 400" role="img" aria-label="Mapa da trilha com seis paradas">
+      <path d="M0 330 Q150 290 310 320 T620 300 V400 H0Z" fill="#5cc66b"/>
+      <path d="M0 360 Q200 330 400 365 T620 350 V400 H0Z" fill="#45ad55"/>
+      <circle cx="560" cy="60" r="34" fill="#ffd23f"/>
+      <g fill="#fff" opacity=".9"><ellipse cx="120" cy="60" rx="46" ry="16"/><ellipse cx="150" cy="48" rx="30" ry="16"/><ellipse cx="400" cy="40" rx="38" ry="13"/></g>
+      <g fill="#2e8f45"><circle cx="40" cy="300" r="22"/><circle cx="590" cy="250" r="20"/><circle cx="330" cy="215" r="16"/></g>
+      <path d="M70 330 Q200 345 250 285 T170 205 Q120 150 260 140 T430 170 Q520 190 500 120 T560 70" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>
+      <g id="stops"></g>
+    </svg>
+  </div>
+</header>
+
+<div class="stop" id="parada-1">
+<style>
+.lesson{padding:56px 0 20px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.tag{display:inline-block;background:var(--sun);border-radius:99px;padding:4px 14px;font-weight:800;font-size:15px;margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.fact{background:var(--sky2);border-radius:20px;padding:18px}
+.fact b{display:block;font:800 22px "Baloo 2",sans-serif;margin-bottom:4px}
+.speech{background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:20px 22px;position:relative}
+.buddy{display:flex;gap:16px;align-items:flex-end}.buddy>svg{flex:none}
+.stars{display:flex;gap:8px;align-items:center;margin-top:24px;font-weight:800}
+.stars svg{width:34px;height:34px}
+@media(max-width:820px){.intro,.facts{grid-template-columns:1fr}}
+</style>
+<main id="aula1" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 1</span>
+        <h2>O que é um dado?</h2>
+        <p><b>Dado</b> é uma informação sobre alguma coisa que a gente pode anotar. A sua idade é um dado. A cor do seu tênis é um dado. Quantos dias choveu na semana também é um dado.</p>
+        <p>Juntando muitos dados, a gente descobre coisas que ninguém sabia antes. É isso que os cientistas de dados fazem!</p>
+      </div>
+      <div class="buddy">
+        <svg width="120" height="140" viewBox="0 0 120 140" aria-hidden="true">
+          <rect x="14" y="10" width="92" height="92" rx="24" fill="#fff" stroke="#1d2b53" stroke-width="5"/>
+          <circle cx="42" cy="46" r="7" fill="#1d2b53"/><circle cx="78" cy="46" r="7" fill="#1d2b53"/>
+          <circle cx="44" cy="44" r="2" fill="#fff"/><circle cx="80" cy="44" r="2" fill="#fff"/>
+          <path d="M40 68q20 16 40 0" stroke="#1d2b53" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="30" cy="64" r="6" fill="#ff5d5d" opacity=".5"/><circle cx="90" cy="64" r="6" fill="#ff5d5d" opacity=".5"/>
+          <path d="M40 102v22M80 102v22" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30 126h18M70 126h18" stroke="#1d2b53" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+        <div class="speech">Oi, eu sou o <b>Dadinho</b>! Eu também me chamo dado, mas sou o de jogar. Os dados desta trilha são outra coisa: são <b>informações</b>.</div>
+      </div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Dado pode ser número</b>Lia tem 9 anos. A turma tem 25 alunos.</div>
+      <div class="fact"><b>Dado pode ser palavra</b>O sorvete preferido é de morango. O gato é cinza.</div>
+      <div class="fact"><b>Dado dá pra anotar</b>Se você consegue escrever num caderno, é um dado.</div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars"></span></div>
+  </div>
+</main>
+
+<style>
+.act{padding:40px 0;border-top:6px dotted var(--sky2)}
+.act .head{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.num{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 24px "Baloo 2",sans-serif;color:#fff;background:var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:18px}
+.card{background:var(--card);border:3px solid #dbe6f5;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;transition:border-color .2s}
+.card q{font-size:19px;font-weight:800;quotes:"“" "”"}
+.card .row{display:flex;gap:8px;flex-wrap:wrap}
+.card .row button{flex:1;background:#fff;border:3px solid var(--ink);color:var(--ink)}
+.card.ok{border-color:var(--grass);background:#eefbf0}
+.card.no{border-color:var(--coral);background:#fff1f1}
+.card .fb{font-size:15px;color:var(--soft);min-height:0}
+.card .fb b{color:var(--ink)}
+.done{margin-top:16px;font-weight:800;font-size:19px;color:#1f8a3a}
+</style>
+<section class="act" aria-labelledby="t1">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t1">Isso é um dado?</h3></div>
+    <p>Leia cada frase. Ela conta uma informação que dá pra anotar? Então é um dado!</p>
+    <div class="grid" id="a1"></div>
+    <p class="done" id="d1" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t2">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t2">Número ou palavra?</h3></div>
+    <p>Alguns dados são <b>números</b>: dá pra somar e ver qual é maior. Outros são <b>palavras</b>: a gente separa em grupos e conta. Qual é cada um?</p>
+    <div class="grid" id="a2"></div>
+    <p class="done" id="d2" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.party{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px;align-items:start;margin-top:18px}
+.scene{width:100%;height:auto;background:var(--sky2);border-radius:24px;display:block}
+.counter{display:grid;gap:12px}
+.cnt{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:18px;padding:10px 14px}
+.cnt .dot{width:26px;height:32px;border-radius:50% 50% 48% 48%;flex:none}
+.cnt span.l{flex:1;font-weight:800}
+.cnt button{width:44px;padding:0;background:#fff;border:3px solid var(--ink);color:var(--ink);font-size:22px}
+.cnt output{width:36px;text-align:center;font:800 26px "Baloo 2",sans-serif}
+.check{background:var(--coral);color:#fff;box-shadow:0 5px 0 #c93c3c;font-size:18px}
+.check:active{transform:translateY(3px);box-shadow:0 2px 0 #c93c3c}
+.msg{font-weight:800;min-height:1.5em}
+.result{display:none;margin-top:26px;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;background:#fff8d6;border-radius:24px;padding:22px}
+.result.show{display:grid}
+table{border-collapse:collapse;width:100%;background:#fff;border-radius:14px;overflow:hidden;font-size:18px}
+th,td{padding:10px 14px;text-align:left;border-bottom:2px solid #f1e6b0}
+th{background:var(--sun)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px;align-items:center;font-weight:800}
+.bar i{display:block;height:34px;border-radius:10px;color:#fff;font-style:normal;padding:4px 10px;transition:width .8s}
+@media(max-width:820px){.party,.result{grid-template-columns:1fr}}
+</style>
+<section class="act" aria-labelledby="t3">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t3">Detetive dos balões</h3></div>
+    <p>Na festa do Dadinho tem muitos balões. Conte quantos tem de cada cor e marque abaixo. Contar também é coletar dados!</p>
+    <div class="party">
+      <svg class="scene" id="scene" viewBox="0 0 500 340" role="img" aria-label="Festa com balões vermelhos, azuis e amarelos"></svg>
+      <div class="counter">
+        <div id="cnts"></div>
+        <button class="check" type="button" id="chk">Conferir</button>
+        <p class="msg" id="m3" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="result" id="res">
+      <div>
+        <h3>Sua tabela de dados</h3>
+        <table><thead><tr><th>Cor</th><th>Quantidade</th></tr></thead><tbody id="tb"></tbody></table>
+      </div>
+      <div>
+        <h3>E o mesmo dado em gráfico</h3>
+        <div class="bars" id="bars"></div>
+        <p>Olhando as barras, dá pra ver na hora que a cor que mais aparece é o <b>vermelho</b>. Isso é usar dados para descobrir coisas!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.badge{background:var(--ink);color:#fff;padding:48px 0}
+.badge .wrap{display:flex;gap:28px;align-items:center;flex-wrap:wrap}
+.badge p{max-width:36em;margin:0;color:#dfe6f7}
+.medal{flex:none}
+.next{display:inline-block;margin-top:16px;background:#2d3d6b;border-radius:14px;padding:10px 16px;font-weight:800}
+</style>
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#ff5d5d"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><path d="M60 50l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z" fill="#1d2b53"/></svg>
+    <div>
+      <h2 id="bt">Selo Caçador de Dados</h2>
+      <p id="bp">Complete as três atividades para ganhar o selo desta parada.</p>
+      <a class="next" href="#parada-2" style="color:#fff">Próxima parada: Perguntar e coletar →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<style>
+.adults{padding:48px 0 60px;background:var(--sky2)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.cols div{background:#fff;border-radius:20px;padding:18px}
+.cols h3{font-size:21px}
+.cols ul{margin:0;padding-left:1.2em}
+footer{padding:20px 18px;text-align:center;color:var(--soft);font-size:14px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<div class="stop" id="parada-2">
+<style>
+#aula2{background:linear-gradient(#fff8d6,#fff 420px)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.way{border-radius:20px;padding:18px;background:#fff;border:3px solid #f1e6b0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:start}
+.way b{display:block;font:800 22px "Baloo 2",sans-serif}
+.rules{margin:18px 0 0;padding:18px 18px 18px 40px;background:var(--sky2);border-radius:20px}
+.rules li{margin:4px 0}
+.pair .row{flex-direction:column}
+.pair .row button{text-align:left;font-weight:700;padding:10px 14px}
+.pair .row button.pick{border-color:var(--grass);background:#dff5e3}
+.pair .row button.miss{border-color:var(--coral);background:#ffe3e3}
+@media(max-width:820px){.ways{grid-template-columns:1fr}}
+</style>
+<section id="aula2" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 2</span>
+        <h2>Perguntar e coletar</h2>
+        <p>Todo dado começa com uma <b>pergunta</b>. Primeiro a gente decide o que quer descobrir. Depois sai para buscar as respostas. Isso se chama <b>coletar dados</b>.</p>
+        <p>Hoje você vai ser repórter de dados, igual ao Dadinho!</p>
+      </div>
+      <div class="buddy">
+        <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+          <rect x="14" y="10" width="92" height="92" rx="24" fill="#fff" stroke="#1d2b53" stroke-width="5"/>
+          <circle cx="42" cy="46" r="7" fill="#1d2b53"/><circle cx="78" cy="46" r="7" fill="#1d2b53"/>
+          <path d="M42 66q18 14 36 0" stroke="#1d2b53" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M40 102v22M80 102v22" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30 126h18M70 126h18" stroke="#1d2b53" stroke-width="6" stroke-linecap="round"/>
+          <path d="M104 70l20-22" stroke="#1d2b53" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="127" cy="44" r="11" fill="#ff5d5d" stroke="#1d2b53" stroke-width="4"/>
+        </svg>
+        <div class="speech">Uma pergunta boa é <b>clara</b>, todo mundo consegue responder, e <b>não empurra</b> a resposta para um lado.</div>
+      </div>
+    </div>
+    <div class="ways">
+      <div class="way"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="8" width="40" height="28" rx="10" fill="#3fb8f5"/><path d="M14 36l-4 12 14-12" fill="#3fb8f5"/><circle cx="16" cy="22" r="3" fill="#fff"/><circle cx="24" cy="22" r="3" fill="#fff"/><circle cx="32" cy="22" r="3" fill="#fff"/></svg><div><b>Perguntar</b>Para saber o que as pessoas pensam ou gostam. Ex.: o sabor de pizza preferido.</div></div>
+      <div class="way"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="22" cy="22" r="15" fill="none" stroke="#1d2b53" stroke-width="5"/><circle cx="22" cy="22" r="10" fill="#d9f1fd"/><path d="M33 33l14 14" stroke="#1d2b53" stroke-width="7" stroke-linecap="round"/></svg><div><b>Observar</b>Para contar o que acontece. Ex.: quantos pássaros pousam na árvore.</div></div>
+      <div class="way"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="4" y="18" width="48" height="18" rx="4" fill="#ffd23f" stroke="#1d2b53" stroke-width="3"/><path d="M12 18v8M20 18v5M28 18v8M36 18v5M44 18v8" stroke="#1d2b53" stroke-width="3"/></svg><div><b>Medir</b>Para saber tamanho, peso ou tempo. Ex.: a altura de uma planta.</div></div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars2"></span></div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t21">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t21">Qual pergunta é melhor?</h3></div>
+    <p>Em cada par, escolha a pergunta que vai dar respostas mais fáceis de contar.</p>
+    <div class="grid pair" id="b1"></div>
+    <p class="done" id="e1" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t22">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t22">Perguntar, observar ou medir?</h3></div>
+    <p>Para descobrir cada coisa abaixo, qual é o melhor jeito de coletar o dado?</p>
+    <div class="grid" id="b2"></div>
+    <p class="done" id="e2" aria-live="polite"></p>
+  </div>
+</section>
+
+<style>
+.survey{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;margin-top:18px;align-items:start}
+.stage{background:var(--sky2);border-radius:24px;padding:20px;text-align:center}
+.stage svg{width:130px;height:130px}
+.bubble{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 16px;font:800 22px "Baloo 2",sans-serif;margin:8px auto 0;max-width:280px}
+.stage small{display:block;margin-top:10px;color:var(--soft);font-weight:700}
+.board{background:#fff;border:3px solid var(--ink);border-radius:20px;overflow:hidden}
+.board h4{margin:0;padding:12px 16px;background:var(--sun);font:800 20px "Baloo 2",sans-serif}
+.trow{display:grid;grid-template-columns:110px minmax(0,1fr) 48px;align-items:center;gap:10px;width:100%;padding:8px 14px;border:0;border-top:2px solid #eef2f8;border-radius:0;background:#fff;color:var(--ink);text-align:left;min-height:64px}
+.trow:hover{background:#f4f9ff}
+.trow.bad{animation:shake .35s}
+.trow output{font:800 24px "Baloo 2",sans-serif;text-align:right}
+.tally{height:40px;width:100%}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.again{background:#fff;border:3px solid var(--ink);color:var(--ink);margin-top:12px}
+.own{margin-top:30px;background:var(--card);border-radius:24px;padding:22px}
+.own label{display:block;font-weight:800;margin:10px 0 4px}
+.own input{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:3px solid #cdd9ea;border-radius:12px;min-height:44px}
+.own input:focus{outline:none;border-color:var(--sky)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ownboard{margin-top:18px}
+@media(max-width:820px){.survey{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+</style>
+<section class="act" aria-labelledby="t23">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t23">Pesquisa com a turma</h3></div>
+    <p>O Dadinho perguntou para 12 amigos: <b>"Qual é a sua fruta preferida?"</b> Leia a resposta de cada um e toque na fruta certa para fazer um <b>risquinho</b>. A cada 5, o risquinho fecha um grupo.</p>
+    <div class="survey">
+      <div class="stage" id="stage"></div>
+      <div>
+        <div class="board"><h4>Qual é a sua fruta preferida?</h4><div id="tboard"></div></div>
+        <p class="msg" id="m23" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="own">
+      <h3>Agora é a sua vez!</h3>
+      <p style="margin:0">Escreva uma pergunta e três respostas possíveis. Depois pergunte para sua família ou seus amigos e marque os risquinhos aqui.</p>
+      <label for="oq">Sua pergunta</label>
+      <input id="oq" maxlength="80" placeholder="Ex.: Qual é a sua brincadeira preferida?">
+      <div class="opts">
+        <div><label for="o0">Resposta 1</label><input id="o0" maxlength="20" placeholder="Ex.: Pega-pega"></div>
+        <div><label for="o1">Resposta 2</label><input id="o1" maxlength="20" placeholder="Ex.: Esconde-esconde"></div>
+        <div><label for="o2">Resposta 3</label><input id="o2" maxlength="20" placeholder="Ex.: Bola"></div>
+      </div>
+      <div class="board ownboard"><h4 id="oqh">Sua pergunta</h4><div id="oboard"></div></div>
+      <button type="button" class="again" id="oreset">Zerar risquinhos</button>
+    </div>
+  </div>
+</section>
+
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#3fb8f5"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><rect x="50" y="52" width="20" height="30" rx="10" fill="#1d2b53"/><path d="M44 74q16 18 32 0M60 90v8" stroke="#1d2b53" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+    <div>
+      <h2 id="bt2">Selo Repórter de Dados</h2>
+      <p id="bp2">Complete as três atividades para ganhar o selo desta parada.</p>
+      <a class="next" href="#parada-3" style="color:#fff">Próxima parada: Organizar em tabela →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="stop" id="parada-3">
+<style>
+#aula3{background:linear-gradient(#e6f8ea,#fff 420px)}
+.parts{width:100%;max-width:520px;height:auto;display:block}
+.dt{border-collapse:separate;border-spacing:0;width:100%;background:#fff;border:3px solid var(--ink);border-radius:16px;overflow:hidden;font-size:17px}
+.dt th,.dt td{padding:10px 12px;border-bottom:2px solid #e3ebf5;text-align:left}
+.dt tr:last-child td{border-bottom:0}
+.dt th{background:var(--sun);font-weight:800}
+.dt td.n,.dt th.n{text-align:right}
+.dt tfoot td{background:#f4f9ff;font-weight:800;border-top:3px solid var(--ink)}
+.dt caption{caption-side:top;text-align:left;font:800 20px "Baloo 2",sans-serif;padding:0 4px 8px}
+#b1 q,#b2 q,#c1 q,#c3 q,#c42 q,#c43 q,#c52 q,#c53 q{quotes:none}
+#c53 .row{flex-direction:column}
+#c53 .row button,#c63 .row button,.pair .row button{flex:none}
+#c61 q,#c63 q{quotes:none}
+.cert p{color:var(--ink)}
+.qh{color:var(--coral)}
+.two{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:start;margin-top:18px}
+.mess{display:flex;flex-wrap:wrap;gap:10px;padding:18px;background:#fff8d6;border-radius:20px;min-height:120px;align-content:flex-start}
+.chip{background:#fff;border:3px solid var(--ink);color:var(--ink);border-radius:12px;padding:6px 14px;font-weight:800}
+.chip.sel{background:var(--sun);transform:scale(1.08) rotate(0deg)!important}
+.bins{display:grid;gap:10px}
+.bin{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;gap:10px;align-items:center;width:100%;background:#fff;border:3px solid #cdd9ea;color:var(--ink);text-align:left;border-radius:16px;padding:8px 12px;min-height:60px}
+.bin.bad{animation:shake .35s;border-color:var(--coral)}
+.bin .in{display:flex;flex-wrap:wrap;gap:4px}
+.bin .in i{width:16px;height:16px;border-radius:5px;background:var(--grass)}
+.bin output{font:800 24px "Baloo 2",sans-serif;text-align:right}
+.hint{font-weight:700;color:var(--soft);margin:10px 0 0}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+</style>
+<section id="aula3" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 3</span>
+        <h2>Organizar em tabela</h2>
+        <p>Depois de coletar, os dados ficam todos misturados, como brinquedos espalhados pelo quarto. A <b>tabela</b> é a caixa organizadora: cada coisa no seu lugar, em <b>linhas</b> e <b>colunas</b>.</p>
+        <p>Com tudo arrumado, fica fácil achar qualquer resposta.</p>
+      </div>
+      <svg class="parts" viewBox="0 0 520 300" role="img" aria-label="Partes de uma tabela: cabeçalho, coluna, linha e célula">
+        <g font-family="Nunito" font-weight="800" font-size="19" fill="#1d2b53">
+          <rect x="20" y="60" width="330" height="210" rx="14" fill="#fff" stroke="#1d2b53" stroke-width="3"/>
+          <path d="M20 74a14 14 0 0 1 14-14h302a14 14 0 0 1 14 14v28H20z" fill="#ffd23f"/>
+          <path d="M130 60v210M240 60v210M20 102h330M20 158h330M20 214h330" stroke="#1d2b53" stroke-width="2" opacity=".35"/>
+          <text x="40" y="88">Nome</text><text x="150" y="88">Bicho</text><text x="260" y="88">Idade</text>
+          <text x="40" y="136">Bolt</text><text x="150" y="136">cachorro</text><text x="260" y="136">3</text>
+          <text x="40" y="192">Mimi</text><text x="150" y="192">gato</text><text x="260" y="192">5</text>
+          <text x="40" y="248">Nemo</text><text x="150" y="248">peixe</text><text x="260" y="248">1</text>
+          <rect x="134" y="64" width="102" height="202" rx="8" fill="none" stroke="#3fb8f5" stroke-width="5"/>
+          <rect x="24" y="162" width="322" height="48" rx="8" fill="none" stroke="#ff5d5d" stroke-width="5" stroke-dasharray="10 6"/>
+          <rect x="244" y="218" width="102" height="48" rx="8" fill="#5cc66b" opacity=".35"/>
+          <path d="M185 52V30h40" stroke="#3fb8f5" stroke-width="3" fill="none"/><text x="232" y="35" fill="#1a8cc7">coluna: um tipo de informação</text>
+          <path d="M60 52V14h14" stroke="#1d2b53" stroke-width="3" fill="none"/><text x="80" y="19">cabeçalho: o nome das colunas</text>
+          <path d="M350 186h28" stroke="#ff5d5d" stroke-width="3"/><text x="384" y="183" fill="#d43c3c">linha: um</text><text x="384" y="203" fill="#d43c3c">bichinho</text>
+          <path d="M350 250h28" stroke="#2e8f45" stroke-width="3"/><text x="384" y="247" fill="#2e8f45">célula: uma</text><text x="384" y="267" fill="#2e8f45">casinha</text>
+        </g>
+      </svg>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Linha</b>Vai de lado a lado. Cada linha fala de uma coisa só: um bichinho, um amigo, uma fruta.</div>
+      <div class="fact"><b>Coluna</b>Vai de cima para baixo. Cada coluna guarda um tipo de informação: nome, cor, quantidade.</div>
+      <div class="fact"><b>Cabeçalho</b>É a primeira linha. Ela diz o que tem em cada coluna, para ninguém se perder.</div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars3"></span></div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t31">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t31">Dê nome às colunas</h3></div>
+    <p>Esta tabela perdeu o cabeçalho! Olhe o que tem em cada coluna e escolha o nome certo.</p>
+    <div class="two">
+      <table class="dt" id="ht"></table>
+      <div class="grid" id="c1" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <p class="done" id="f1" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t32">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t32">Arrume a bagunça</h3></div>
+    <p>O Dadinho perguntou "Como você vem para a escola?" e anotou tudo misturado no caderno. Toque numa resposta e depois na linha onde ela deve ficar.</p>
+    <div class="two">
+      <div><div class="mess" id="mess"></div><p class="hint" id="m32" aria-live="polite"></p></div>
+      <div>
+        <div class="bins" id="bins"></div>
+        <div id="sorted" style="margin-top:18px"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t33">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t33">Lendo a tabela</h3></div>
+    <p>A turma da Lia votou no esporte preferido. Use a tabela para responder.</p>
+    <div class="two">
+      <table class="dt"><caption>Esporte preferido da turma</caption><thead><tr><th>Esporte</th><th class="n">Votos</th></tr></thead><tbody id="sp"></tbody></table>
+      <div class="grid" id="c3" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <p class="done" id="f3" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t34" style="background:#f4f9ff">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--ink)">+</span><h3 id="t34">Sua pesquisa virou tabela!</h3></div>
+    <p>Lembra da pesquisa que você fez na Parada 2? Aqui estão os seus risquinhos, arrumados em tabela.</p>
+    <div id="ownt" style="max-width:560px"></div>
+  </div>
+</section>
+
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#5cc66b"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><rect x="40" y="54" width="40" height="36" rx="5" fill="#fff" stroke="#1d2b53" stroke-width="4"/><path d="M40 66h40M40 78h40M60 54v36" stroke="#1d2b53" stroke-width="3"/></svg>
+    <div>
+      <h2 id="bt3">Selo Organizador de Dados</h2>
+      <p id="bp3">Complete as três atividades para ganhar o selo desta parada.</p>
+      <a class="next" href="#parada-4" style="color:#fff">Próxima parada: Contar e comparar →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="stop" id="parada-4">
+<style>
+#aula4{background:linear-gradient(#ffe9e9,#fff 420px)}
+.scale{width:100%;max-width:480px;height:auto;display:block}
+.blocks{display:flex;flex-wrap:wrap;gap:3px;margin:6px 0}
+.blocks i{width:14px;height:14px;border-radius:4px;background:var(--sky)}
+.blocks i.x{background:var(--coral)}
+.rank{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:18px}
+.who{background:#fff;border:3px solid #cdd9ea;border-radius:18px;padding:12px 14px;text-align:left;color:var(--ink);display:block;width:100%}
+.who b{font:800 22px "Baloo 2",sans-serif}
+.who.got{border-color:var(--grass);background:#eefbf0;opacity:.75}
+.who.bad{animation:shake .35s;border-color:var(--coral)}
+.who .pos{float:right;background:var(--grass);color:#fff;border-radius:99px;padding:0 10px;font-weight:800}
+.cmp{display:grid;gap:4px;margin:4px 0}
+.cmp div{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;font-weight:800;font-size:15px}
+.moda{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px;margin-top:18px}
+.moda svg{width:100%;height:auto;display:block}
+.big3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.big3 div{background:#fff;border-radius:18px;padding:14px;border:3px solid #cdd9ea}
+.big3 b{display:block;font:800 34px "Baloo 2",sans-serif;line-height:1.1}
+@media(max-width:820px){.big3{grid-template-columns:1fr}}
+</style>
+<section id="aula4" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 4</span>
+        <h2>Contar e comparar</h2>
+        <p>Com os dados arrumados em tabela, chega a parte mais legal: <b>descobrir coisas</b>. Quem tem mais? Quem tem menos? Quanto a mais? Quantos são ao todo?</p>
+        <p>Comparar é como colocar os dados numa balança.</p>
+      </div>
+      <svg class="scale" viewBox="0 0 480 280" role="img" aria-label="Balança com 7 blocos de um lado e 4 do outro: o lado com 7 tem 3 a mais">
+        <path d="M240 60v180M180 250h120" stroke="#1d2b53" stroke-width="10" stroke-linecap="round"/>
+        <path d="M70 92L410 58" stroke="#1d2b53" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="240" cy="75" r="12" fill="#ffd23f" stroke="#1d2b53" stroke-width="4"/>
+        <path d="M80 92l-30 70h100l-30-70M400 59l-30 70h100l-30-70" stroke="#1d2b53" stroke-width="3" fill="none"/>
+        <path d="M45 162h110q-55 22-110 0zM365 129h110q-55 22-110 0z" fill="#1d2b53"/>
+        <g stroke="#1d2b53" stroke-width="2">
+          <rect x="55" y="138" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="79" y="138" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="103" y="138" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="127" y="138" width="22" height="22" rx="4" fill="#3fb8f5"/>
+          <rect x="67" y="114" width="22" height="22" rx="4" fill="#ff5d5d"/><rect x="91" y="114" width="22" height="22" rx="4" fill="#ff5d5d"/><rect x="115" y="114" width="22" height="22" rx="4" fill="#ff5d5d"/>
+          <rect x="375" y="105" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="399" y="105" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="423" y="105" width="22" height="22" rx="4" fill="#3fb8f5"/><rect x="447" y="105" width="22" height="22" rx="4" fill="#3fb8f5"/>
+        </g>
+        <g font-family="Baloo 2" font-weight="800" font-size="26" fill="#1d2b53"><text x="100" y="205" text-anchor="middle">7</text><text x="420" y="175" text-anchor="middle">4</text></g>
+        <text x="100" y="232" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="19" fill="#d43c3c">3 a mais</text>
+      </svg>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Total</b>Juntar tudo e somar. 7 + 4 = 11 blocos ao todo.</div>
+      <div class="fact"><b>Quanto a mais</b>Tirar o menor do maior. 7 − 4 = 3 a mais.</div>
+      <div class="fact"><b>Moda</b>É o que aparece mais vezes. Os cientistas de dados usam esse nome mesmo!</div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars4"></span></div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t41">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t41">Do maior para o menor</h3></div>
+    <p>Estes amigos colecionam figurinhas. Toque neles em ordem: primeiro quem tem <b>mais</b>, por último quem tem <b>menos</b>.</p>
+    <div class="rank" id="rank"></div>
+    <p class="hint" id="m41" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t42">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t42">Quanto a mais?</h3></div>
+    <p>Compare as figurinhas de dois amigos. Os quadradinhos vermelhos mostram a diferença: conte eles!</p>
+    <div class="grid" id="c42"></div>
+    <p class="done" id="f42" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t43">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t43">Caça à moda</h3></div>
+    <p>Olhe bem as figuras e descubra o que aparece mais vezes.</p>
+    <div class="two">
+      <div>
+        <div class="moda"><b>A turma no dia do passeio</b><svg id="shirts" viewBox="0 0 500 150" role="img" aria-label="15 crianças com camisetas coloridas"></svg></div>
+        <div class="moda"><b>O Dadinho rolou o dado 10 vezes</b><svg id="dice" viewBox="0 0 500 110" role="img" aria-label="Resultados: 3, 5, 3, 1, 6, 3, 2, 5, 3, 4"></svg></div>
+      </div>
+      <div class="grid" id="c43" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <p class="done" id="f43" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t44" style="background:#f4f9ff">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--ink)">+</span><h3 id="t44">Descobertas da sua pesquisa</h3></div>
+    <p>Usando a pesquisa que você fez na Parada 2:</p>
+    <div id="ownc"></div>
+  </div>
+</section>
+
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#ff5d5d"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><path d="M60 52v34M40 62l40-6" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/><path d="M34 62l-6 14h16zM86 56l-6 14h16z" fill="#1d2b53"/></svg>
+    <div>
+      <h2 id="bt4">Selo Mestre da Comparação</h2>
+      <p id="bp4">Complete as três atividades para ganhar o selo desta parada.</p>
+      <a class="next" href="#parada-5" style="color:#fff">Próxima parada: Gráficos →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="stop" id="parada-5">
+<style>
+#aula5{background:linear-gradient(#efe6ff,#fff 420px)}
+.chart{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:16px 16px 12px}
+.chart h4{margin:0 0 10px;font:800 20px "Baloo 2",sans-serif}
+.plot{margin-top:26px;position:relative;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px}
+.yax{display:flex;flex-direction:column-reverse;justify-content:space-between;font-weight:800;font-size:14px;text-align:right;height:220px;margin-top:-9px;padding-bottom:0}
+.yax span{height:0;line-height:0}
+.area{position:relative;height:220px;border-left:3px solid var(--ink);border-bottom:3px solid var(--ink);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:10px;padding:0 8px}
+.area .gl{position:absolute;left:0;right:0;border-top:2px dashed #e3ebf5}
+.col{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center}
+.col i{display:block;width:100%;max-width:64px;border-radius:10px 10px 0 0;transition:height .3s;position:relative}
+.col i b{position:absolute;top:-24px;left:0;right:0;text-align:center;font-size:15px;font-style:normal}
+.xl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;padding:6px 8px 0 42px;font-weight:800;font-size:14px;text-align:center}
+.ctl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px;padding:8px 8px 0 42px}
+.ctl div{display:flex;justify-content:center;gap:4px}
+.ctl button{flex:1;max-width:44px;padding:0;background:#fff;border:3px solid var(--ink);color:var(--ink);font-size:20px}
+.pic{display:grid;gap:10px}
+.pic div{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;font-weight:800;gap:8px}
+.pic span{display:flex;gap:6px;flex-wrap:wrap}
+.pic svg{width:34px;height:34px}
+.key{margin-top:12px;background:#fff8d6;border-radius:12px;padding:8px 12px;font-weight:800;display:flex;align-items:center;gap:8px}
+.key svg{width:28px;height:28px}
+.lies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.lies .area,.lies .yax{height:180px}
+@media(max-width:820px){.lies{grid-template-columns:1fr}}
+</style>
+<section id="aula5" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 5</span>
+        <h2>Gráficos</h2>
+        <p>O gráfico é um <b>desenho dos dados</b>. A tabela mostra os números, e o gráfico faz os olhos entenderem num piscar: qual é o maior, qual é o menor, quem ganhou.</p>
+        <p>Todo gráfico bom tem um <b>título</b>, uma <b>régua</b> que começa no zero e <b>nomes</b> embaixo de cada barra.</p>
+      </div>
+      <svg class="parts" viewBox="0 0 520 300" role="img" aria-label="Partes de um gráfico de barras: título, régua, barras e nomes">
+        <g font-family="Nunito" font-weight="800" font-size="19" fill="#1d2b53">
+          <text x="80" y="30" font-size="22">Fruta preferida da turma</text>
+          <path d="M80 50v200h330" stroke="#1d2b53" stroke-width="4" fill="none"/>
+          <g font-size="15" text-anchor="end"><text x="70" y="255">0</text><text x="70" y="175">2</text><text x="70" y="95">4</text></g>
+          <path d="M80 170h330M80 90h330" stroke="#e3ebf5" stroke-width="2" stroke-dasharray="6 5"/>
+          <rect x="105" y="50" width="70" height="200" rx="8" fill="#ffd23f"/><rect x="205" y="90" width="70" height="160" rx="8" fill="#ff5d5d"/><rect x="305" y="130" width="70" height="120" rx="8" fill="#8e5cd9"/>
+          <g text-anchor="middle" font-size="17"><text x="140" y="275">Banana</text><text x="240" y="275">Maçã</text><text x="340" y="275">Uva</text></g>
+          <path d="M420 30h-10" stroke="#1d2b53" stroke-width="3"/><text x="426" y="36" fill="#1a8cc7" font-size="17">título</text>
+          <text x="6" y="44" font-size="17" fill="#d43c3c">régua</text><path d="M30 52l42 30" stroke="#d43c3c" stroke-width="3"/>
+          <text x="426" y="120" font-size="17" fill="#2e8f45">barras</text><path d="M424 114h-46" stroke="#2e8f45" stroke-width="3"/>
+          <text x="426" y="280" font-size="17" fill="#8e5cd9">nomes</text><path d="M424 274h-40" stroke="#8e5cd9" stroke-width="3"/>
+        </g>
+      </svg>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Barras</b>Quanto mais alta a barra, maior o número. Dá pra comparar de longe!</div>
+      <div class="fact"><b>Pictograma</b>Um gráfico feito de figurinhas. Cada figura vale uma quantidade.</div>
+      <div class="fact"><b>Régua no zero</b>Se a régua não começa no zero, o gráfico pode enganar.</div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars5"></span></div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t51">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t51">Monte o gráfico de barras</h3></div>
+    <p>Use os botões para subir ou descer cada barra até ela ficar igual à tabela.</p>
+    <div class="two">
+      <table class="dt"><caption>Fruta preferida da turma</caption><thead><tr><th>Fruta</th><th class="n">Votos</th></tr></thead><tbody id="ft"></tbody></table>
+      <div class="chart"><h4>Fruta preferida da turma</h4><div id="build"></div></div>
+    </div>
+    <p class="done" id="f51" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t52">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t52">Lendo o pictograma</h3></div>
+    <p>A turma votou no bicho preferido. Neste gráfico, <b>cada figura vale 2 votos</b>. Olhe a legenda!</p>
+    <div class="two">
+      <div class="chart"><h4>Bicho preferido da turma</h4><div class="pic" id="pic"></div><div class="key" id="key"></div></div>
+      <div class="grid" id="c52" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <p class="done" id="f52" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t53">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t53">O gráfico enganador</h3></div>
+    <p>Na sorveteria, 10 crianças escolheram chocolate e 9 escolheram morango. Dois desenhistas fizeram gráficos com esses mesmos números. Olhe bem!</p>
+    <div class="lies" id="lies"></div>
+    <div class="grid" id="c53"></div>
+    <p class="done" id="f53" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t54" style="background:#f4f9ff">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--ink)">+</span><h3 id="t54">Sua pesquisa em gráfico</h3></div>
+    <p>Os risquinhos da Parada 2 viraram tabela na Parada 3. Agora viram gráfico!</p>
+    <div id="owng" style="max-width:560px"></div>
+  </div>
+</section>
+
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#8e5cd9"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><rect x="42" y="72" width="9" height="18" rx="2" fill="#1d2b53"/><rect x="56" y="58" width="9" height="32" rx="2" fill="#1d2b53"/><rect x="70" y="66" width="9" height="24" rx="2" fill="#1d2b53"/></svg>
+    <div>
+      <h2 id="bt5">Selo Artista dos Gráficos</h2>
+      <p id="bp5">Complete as três atividades para ganhar o selo desta parada.</p>
+      <a class="next" href="#parada-6" style="color:#fff">Próxima parada: Contar uma história →</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<div class="stop" id="parada-6">
+<style>
+#aula6{background:linear-gradient(#fff0d9,#fff 420px)}
+.story{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.story div{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:14px;position:relative}
+.story div b{display:block;font:800 21px "Baloo 2",sans-serif}
+.story div span{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;margin-bottom:6px}
+.steps{display:grid;gap:10px;margin-top:18px}
+.step{display:block;width:100%;text-align:left;background:#fff;border:3px solid #cdd9ea;color:var(--ink);border-radius:18px;padding:12px 14px;font-weight:700}
+.step.got{border-color:var(--grass);background:#eefbf0}
+.step.bad{animation:shake .35s;border-color:var(--coral)}
+.step .pos{float:right;background:var(--grass);color:#fff;border-radius:99px;padding:0 10px;font-weight:800;margin-left:8px}
+.poster{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:20px;margin-top:18px}
+.poster h4{font:800 26px "Baloo 2",sans-serif;margin:0 0 4px;line-height:1.1}
+.poster .lab{display:inline-block;background:var(--sun);border-radius:99px;padding:2px 12px;font-weight:800;font-size:14px;margin:14px 0 4px}
+.poster p{margin:0;font-size:18px;font-weight:700}
+.own textarea{font:inherit;font-size:16px;width:100%;padding:10px 12px;border:3px solid #cdd9ea;border-radius:12px;min-height:80px;resize:vertical}
+.own textarea:focus{outline:none;border-color:var(--sky)}
+.cert{background:#fff;color:var(--ink);border:6px double var(--sun);border-radius:26px;padding:26px;text-align:center;margin-top:24px}
+.cert h3{font-size:30px}
+.selos{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:14px 0}
+.selos span{background:#f4f9ff;border:3px solid #cdd9ea;border-radius:99px;padding:4px 12px;font-weight:800;font-size:14px;color:var(--soft)}
+.selos span.won{background:#fff8d6;border-color:var(--sun);color:var(--ink)}
+@media(max-width:820px){.story{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="aula6" class="lesson">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="tag">Parada 6</span>
+        <h2>Contar uma história</h2>
+        <p>Você já sabe coletar, organizar, comparar e desenhar dados. Agora vem a parte final: <b>contar para todo mundo o que você descobriu</b>.</p>
+        <p>Toda história de dados tem começo, meio e fim, igualzinho a um livro.</p>
+      </div>
+      <div class="buddy">
+        <svg width="140" height="140" viewBox="0 0 140 140" aria-hidden="true">
+          <rect x="14" y="10" width="92" height="92" rx="24" fill="#fff" stroke="#1d2b53" stroke-width="5"/>
+          <circle cx="42" cy="46" r="7" fill="#1d2b53"/><circle cx="78" cy="46" r="7" fill="#1d2b53"/>
+          <path d="M40 64q20 22 40 0z" fill="#ff5d5d" stroke="#1d2b53" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M40 102v22M80 102v22" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30 126h18M70 126h18" stroke="#1d2b53" stroke-width="6" stroke-linecap="round"/>
+          <rect x="96" y="56" width="38" height="30" rx="4" fill="#ffd23f" stroke="#1d2b53" stroke-width="4"/>
+          <path d="M104 78v-6M113 78v-12M122 78v-8" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="speech">Uma boa história de dados é <b>verdadeira</b>, <b>não exagera</b> e ajuda alguém a <b>decidir</b> alguma coisa.</div>
+      </div>
+    </div>
+    <div class="story">
+      <div><span style="background:var(--coral)">1</span><b>Pergunta</b>O que você queria descobrir?</div>
+      <div><span style="background:var(--sky)">2</span><b>Dados</b>Como coletou e o que mostram a tabela e o gráfico.</div>
+      <div><span style="background:var(--grass)">3</span><b>Descoberta</b>Uma frase verdadeira sobre o que os dados mostram.</div>
+      <div><span style="background:#8e5cd9">4</span><b>Decisão</b>O que dá pra fazer com essa descoberta.</div>
+    </div>
+    <div class="stars" aria-live="polite"><span>Suas estrelas:</span><span id="stars6"></span></div>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t61">
+  <div class="wrap">
+    <div class="head"><span class="num">1</span><h3 id="t61">Frase verdadeira ou exagero?</h3></div>
+    <p>A escola contou quantas crianças usaram cada brinquedo do parquinho no recreio. Leia o gráfico e escolha.</p>
+    <div class="two">
+      <div class="chart"><h4>Brinquedo mais usado no recreio</h4><div id="play"></div></div>
+      <div class="grid" id="c61" style="margin-top:0;grid-template-columns:minmax(0,1fr)"></div>
+    </div>
+    <p class="done" id="f61" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t62">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--sky)">2</span><h3 id="t62">Monte a história em ordem</h3></div>
+    <p>A turma do Dadinho fez uma pesquisa na biblioteca, mas as partes da história se misturaram. Toque nelas na ordem certa: pergunta, dados, descoberta e decisão.</p>
+    <div class="steps" id="steps"></div>
+    <p class="hint" id="m62" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="act" aria-labelledby="t63">
+  <div class="wrap">
+    <div class="head"><span class="num" style="background:var(--grass)">3</span><h3 id="t63">Sua história de dados</h3></div>
+    <p id="srcnote">Vamos transformar a sua pesquisa num cartaz.</p>
+    <div class="own" style="margin-top:12px">
+      <h3>Qual é a sua descoberta?</h3>
+      <div class="grid" id="c63" style="margin-top:8px;grid-template-columns:minmax(0,1fr)"></div>
+      <label for="dec">E qual seria uma boa decisão com essa descoberta?</label>
+      <textarea id="dec" maxlength="160" placeholder="Ex.: Vamos brincar de pega-pega no recreio de sexta!"></textarea>
+    </div>
+    <div class="poster" id="poster"></div>
+    <button type="button" class="again" id="copy">Copiar a história</button>
+    <p class="hint" id="m63" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="badge">
+  <div class="wrap">
+    <svg class="medal" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><path d="M40 4h16l8 36H48zM64 4h16l-8 36H56z" fill="#ff9f43"/><circle cx="60" cy="72" r="42" fill="#ffd23f"/><circle cx="60" cy="72" r="32" fill="#ffe27a"/><path d="M40 58h40v28H52l-8 8v-8h-4z" fill="#1d2b53"/><path d="M48 68h24M48 76h16" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/></svg>
+    <div>
+      <h2 id="bt6">Selo Contador de Histórias</h2>
+      <p id="bp6">Complete as três atividades para ganhar o selo desta parada.</p>
+    </div>
+  </div>
+  <div class="wrap"><div class="cert" id="cert"></div></div>
+</section>
+</div>
+
+<style>
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:14px 18px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:14px;background:var(--sky2);color:var(--ink);font-weight:800;text-decoration:none}
+.pager a.fwd{background:var(--sun)}
+.stop .lesson{padding-top:24px}
+.prog{display:flex;gap:6px;align-items:center;font-weight:800}
+.prog i{width:12px;height:12px;border-radius:50%;background:#e3e9f3;border:2px solid var(--ink)}
+.prog i.on{background:var(--sun)}
+</style>
+<section class="adults" id="adultos">
+  <div class="wrap">
+    <h2>Para pais e professores</h2>
+    <p>Sugerido para crianças de 8 a 11 anos. Cada parada leva de 15 a 20 minutos.</p>
+    <div class="cols">
+      <div><h3>O que a criança aprende</h3><ul><li><b>Parada 1:</b> reconhecer dados no dia a dia e diferenciar dado de número e de palavra (categoria)</li><li><b>Parada 2:</b> fazer perguntas claras e justas, escolher como coletar (perguntar, observar, medir) e registrar com risquinhos</li><li><b>Parada 3:</b> organizar dados em linhas e colunas, dar nome às colunas e ler uma tabela para responder perguntas</li><li><b>Parada 4:</b> ordenar do maior para o menor, achar a diferença ("quanto a mais"), somar o total e reconhecer o valor mais comum (moda)</li><li><b>Parada 5:</b> montar gráficos de barras e pictogramas, entender a escala e perceber quando um gráfico engana</li><li><b>Parada 6:</b> contar uma história com dados (pergunta, dados, descoberta, decisão), diferenciando frase verdadeira de exagero</li></ul></div>
+      <div><h3>Para levar para a vida real</h3><ul><li>Contar os carros por cor na rua</li><li>Fazer uma pesquisa com a família no jantar</li><li>Medir a planta da janela toda semana</li><li>Perguntar: quem tem mais? quem tem menos?</li></ul></div>
+      <div><h3>Privacidade</h3><p style="margin:0">O site não pede nome, idade nem nenhum dado pessoal da criança. As estrelas e as pesquisas ficam guardadas só neste aparelho e não são enviadas para lugar nenhum.</p><button type="button" class="again" id="wipe">Apagar o progresso deste aparelho</button><p class="hint" id="wipem" aria-live="polite"></p></div>
+    </div>
+  </div>
+</section>
+<footer>Trilha dos Dados · Paradas 1 a 6</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const STOPS=[[70,330,'O que é um dado?','start'],[250,285,'Perguntar e coletar','end'],[170,205,'Organizar em tabela','start'],[300,148,'Contar e comparar','end'],[430,170,'Gráficos','start'],[560,70,'Contar uma história','end']];
+const PROG=[0,0,0,0,0,0];
+function drawMap(){
+ $('stops').innerHTML=STOPS.map(([x,y,t,a],i)=>{
+  const on=i<6,ok=PROG[i]===3;
+  const tx=a==='end'?x-30:x+30;
+  return `<g${on?` style="cursor:pointer" onclick="location.hash='parada-${i+1}'"`:''}>
+  <circle cx="${x}" cy="${y}" r="24" fill="${ok?'#2e8f45':on?'#ffd23f':'#fff'}" stroke="#1d2b53" stroke-width="4"/>
+  ${ok?`<path d="M${x-10} ${y}l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${x}" y="${y+8}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#1d2b53">${i+1}</text>`}
+  <text x="${tx}" y="${y+7}" text-anchor="${a}" font-family="Nunito" font-weight="800" font-size="21" fill="#1d2b53" opacity="${on?1:.7}">${t}</text></g>`}).join('');
+}
+drawMap();
+
+const A1=[
+ ['Lia tem 9 anos.',1,'É a idade da Lia. Dá pra anotar!'],
+ ['Corre!',0,'É uma ordem. Não conta nada sobre alguma coisa.'],
+ ['Choveu 3 dias nesta semana.',1,'É uma informação sobre o tempo. Dá pra anotar!'],
+ ['Oi, tudo bem?',0,'É um cumprimento, não uma informação.'],
+ ['O sorvete preferido do Téo é de morango.',1,'É o gosto do Téo. Dá pra anotar!'],
+ ['O ônibus da escola é amarelo.',1,'É a cor do ônibus. Dá pra anotar!']];
+const A2=[
+ ['Idade: 8 anos',1],['Cor favorita: verde',0],['Altura: 1,30 metro',1],
+ ['Fruta preferida: banana',0],['Número de irmãos: 2',1],['Bicho de estimação: gato',0]];
+const BAL=[['Vermelho','#ff5d5d',5],['Azul','#3fb8f5',3],['Amarelo','#ffd23f',4]];
+const POS=[[60,90,0],[120,60,1],[170,110,2],[220,50,0],[270,95,2],[320,60,0],[370,105,1],[420,55,2],[455,110,0],[95,150,2],[245,150,1],[400,160,0]];
+
+const KEY='trilha-dos-dados-v1';
+let S=window.claude?.hot?.data;
+if(!S||!Object.keys(S).length){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+for(const ev of ['click','input'])addEventListener(ev,()=>setTimeout(save),true);
+S.a1=S.a1||{};S.a2=S.a2||{};S.c=S.c||[0,0,0];S.d3=!!S.d3;
+window.claude?.hot?.snapshot?.(()=>S);
+
+function stars(){
+  const n=[Object.keys(S.a1).length===A1.length,Object.keys(S.a2).length===A2.length,S.d3].filter(Boolean).length;
+  $('stars').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[0]=n;drawMap();
+  if(n===3){$('bt').textContent='Você ganhou o selo Caçador de Dados!';$('bp').textContent='Agora você sabe o que é um dado, que ele pode ser número ou palavra, e que contar coisas vira uma tabela. Parabéns, detetive!'}
+}
+
+function quiz(el,done,items,labels,feedback){
+  const st=el==='a1'?S.a1:S.a2;
+  $(el).innerHTML=items.map((it,i)=>{
+    const a=st[i];const ans=a===undefined?'':(a===it[1]?'ok':'no');
+    return `<div class="card ${ans}"><q>${it[0]}</q><div class="row">${labels.map((l,v)=>`<button type="button" data-i="${i}" data-v="${1-v}">${l}</button>`).join('')}</div><div class="fb">${a===undefined?'':feedback(it,a)}</div></div>`}).join('');
+  const right=items.filter((it,i)=>st[i]===it[1]).length;
+  $(done).textContent=Object.keys(st).length===items.length?`Você acertou ${right} de ${items.length}. Estrela ganha!`:'';
+  $(el).querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.i]=+b.dataset.v;quiz(el,done,items,labels,feedback);stars()});
+}
+quiz('a1','d1',A1,['É dado','Não é dado'],(it,a)=>`<b>${a===it[1]?'Isso!':'Quase!'}</b> ${it[2]}`);
+quiz('a2','d2',A2,['Número','Palavra'],(it,a)=>`<b>${a===it[1]?'Isso!':'Quase!'}</b> É um dado de ${it[1]?'número: dá pra somar e comparar.':'palavra: a gente agrupa e conta.'}`);
+
+$('scene').innerHTML=`<rect x="0" y="270" width="500" height="70" fill="#5cc66b"/><rect x="150" y="215" width="200" height="60" rx="8" fill="#ff9f43"/><rect x="150" y="215" width="200" height="14" fill="#fff" opacity=".5"/>`+
+ POS.map(([x,y,c])=>`<path d="M${x} ${y+34} Q${x+10} ${y+90} ${250+(x-250)*.2} 215" stroke="#1d2b53" stroke-width="1.5" fill="none" opacity=".5"/><ellipse cx="${x}" cy="${y}" rx="24" ry="30" fill="${BAL[c][1]}" stroke="#1d2b53" stroke-width="2.5"/><ellipse cx="${x-8}" cy="${y-10}" rx="5" ry="8" fill="#fff" opacity=".6"/><path d="M${x-5} ${y+31}h10l-5 6z" fill="${BAL[c][1]}" stroke="#1d2b53" stroke-width="2"/>`).join('');
+
+function counters(){
+  $('cnts').innerHTML=BAL.map(([n,c],i)=>`<div class="cnt"><span class="dot" style="background:${c};border:2.5px solid #1d2b53"></span><span class="l">${n}</span><button type="button" data-i="${i}" data-d="-1" aria-label="Menos ${n}">−</button><output aria-label="${n}">${S.c[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="Mais ${n}">+</button></div>`).join('');
+  $('cnts').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;S.c[i]=Math.max(0,Math.min(20,S.c[i]+ +b.dataset.d));counters()});
+}
+function result(){
+  $('res').classList.toggle('show',S.d3);
+  if(!S.d3)return;
+  $('tb').innerHTML=BAL.map(([n,,q])=>`<tr><td>${n}</td><td><b>${q}</b></td></tr>`).join('')+`<tr><td><b>Total</b></td><td><b>12</b></td></tr>`;
+  $('bars').innerHTML=BAL.map(([n,c,q])=>`<div class="bar"><span>${n}</span><i style="width:${q/5*100}%;background:${c};${c==='#ffd23f'?'color:#1d2b53':''}">${q}</i></div>`).join('');
+}
+$('chk').onclick=()=>{
+  const wrong=BAL.map((b,i)=>S.c[i]===b[2]?null:b[0]).filter(Boolean);
+  if(!wrong.length){S.d3=true;$('m3').textContent='Perfeito! Você contou tudo certinho. Olha só o que você criou:';result();stars();$('res').scrollIntoView({block:'nearest'})}
+  else $('m3').textContent=`Quase! Conte de novo: ${wrong.join(', ').toLowerCase()}. Dica: aponte com o dedo para cada balão.`;
+};
+counters();result();stars();
+
+/* ---------- Parada 2 ---------- */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const B1=[
+ {o:['Você gosta de coisas?','Qual é a sua fruta preferida?'],ok:1,why:'"Coisas" é muito confuso. Fruta preferida dá respostas que a gente consegue contar.'},
+ {o:['Quantos irmãos você tem?','Sua família é grande ou mais ou menos?'],ok:0,why:'"Mais ou menos" cada um entende de um jeito. Um número todo mundo entende igual.'},
+ {o:['Como é o seu caminho?','Como você vem para a escola: a pé, de carro, de ônibus ou de bicicleta?'],ok:1,why:'Dar as opções deixa as respostas fáceis de juntar em grupos.'},
+ {o:['Cachorro é o melhor bicho, né?','Qual bicho você prefere: cachorro, gato ou peixe?'],ok:1,why:'A primeira empurra a resposta para o cachorro. Uma pergunta justa deixa a pessoa escolher.'}];
+const B2=[
+ ['Quantos carros vermelhos passam na rua em 10 minutos',1],
+ ['Qual o sabor de pizza preferido da família',0],
+ ['A altura da planta da janela',2],
+ ['Quanto tempo você leva para escovar os dentes',2],
+ ['Qual o desenho favorito dos colegas',0],
+ ['Quantos pássaros pousam na árvore de manhã',1]];
+const WAYS=['Perguntar','Observar','Medir'];
+const WHY=['As pessoas precisam contar o que pensam.','É só olhar e contar o que acontece.','Precisa de régua, relógio ou balança.'];
+const FR=[['Banana','#ffd23f'],['Maçã','#ff5d5d'],['Uva','#8e5cd9']];
+const KIDS=[['Ana',0],['Leo',1],['Bia',0],['Davi',2],['Mia',1],['Rafa',0],['Lu',2],['Caio',1],['Nina',0],['Theo',1],['Gabi',2],['Enzo',0]];
+const SKIN=['#f2c9a0','#c68a5a','#8d5a3b','#f5d6b8','#a8714a','#e0ac7e'];
+const HAIR=['#1d2b53','#6b3f1f','#e0a030','#2a1a10','#b5482b','#3d2a1e'];
+
+S.p2=S.p2||{};const P=S.p2;
+P.b1=P.b1||{};P.b2=P.b2||{};P.k=P.k||0;P.c=P.c||[0,0,0];P.oq=P.oq||'';P.oo=P.oo||['','',''];P.oc=P.oc||[0,0,0];
+
+function stars2(){
+  const n=[Object.keys(P.b1).length===B1.length,Object.keys(P.b2).length===B2.length,P.k>=KIDS.length].filter(Boolean).length;
+  $('stars2').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[1]=n;drawMap();
+  if(n===3){$('bt2').textContent='Você ganhou o selo Repórter de Dados!';$('bp2').textContent='Você aprendeu a fazer perguntas claras e justas, a escolher como coletar e a anotar com risquinhos. Agora você já sabe fazer sua própria pesquisa!'}
+}
+
+function pairs(){
+  $('b1').innerHTML=B1.map((it,i)=>{
+    const a=P.b1[i];const st=a===undefined?'':(a===it.ok?'ok':'no');
+    return `<div class="card ${st}"><q>Par ${i+1}</q><div class="row">${it.o.map((t,v)=>`<button type="button" data-i="${i}" data-v="${v}" class="${a===v?(v===it.ok?'pick':'miss'):''}">${t}</button>`).join('')}</div><div class="fb">${a===undefined?'':`<b>${a===it.ok?'Isso!':'Quase!'}</b> ${it.why}`}</div></div>`}).join('');
+  const r=B1.filter((it,i)=>P.b1[i]===it.ok).length;
+  $('e1').textContent=Object.keys(P.b1).length===B1.length?`Você acertou ${r} de ${B1.length}. Estrela ganha!`:'';
+  $('b1').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.b1[b.dataset.i]=+b.dataset.v;pairs();stars2()});
+}
+function ways(){
+  $('b2').innerHTML=B2.map(([t,ok],i)=>{
+    const a=P.b2[i];const st=a===undefined?'':(a===ok?'ok':'no');
+    return `<div class="card ${st}"><q>${t}</q><div class="row">${WAYS.map((w,v)=>`<button type="button" data-i="${i}" data-v="${v}">${w}</button>`).join('')}</div><div class="fb">${a===undefined?'':`<b>${a===ok?'Isso!':'Quase! É '+WAYS[ok].toLowerCase()+'.'}</b> ${WHY[ok]}`}</div></div>`}).join('');
+  const r=B2.filter(([,ok],i)=>P.b2[i]===ok).length;
+  $('e2').textContent=Object.keys(P.b2).length===B2.length?`Você acertou ${r} de ${B2.length}. Estrela ganha!`:'';
+  $('b2').querySelectorAll('button').forEach(b=>b.onclick=()=>{P.b2[b.dataset.i]=+b.dataset.v;ways();stars2()});
+}
+
+function tally(n){
+  let s='';
+  for(let g=0;g*5<n;g++){
+    const k=Math.min(5,n-g*5),x0=g*46+4;
+    for(let j=0;j<Math.min(k,4);j++)s+=`<path d="M${x0+j*9} 6v28" stroke="#1d2b53" stroke-width="4" stroke-linecap="round"/>`;
+    if(k===5)s+=`<path d="M${x0-4} 30L${x0+31} 10" stroke="#ff5d5d" stroke-width="4" stroke-linecap="round"/>`;
+  }
+  return `<svg class="tally" viewBox="0 0 ${Math.max(100,Math.ceil(n/5)*46+8)} 40" preserveAspectRatio="xMinYMid meet" aria-hidden="true">${s}</svg>`;
+}
+function kidFace(i){
+  const s=SKIN[i%6],h=HAIR[(i*5)%6];
+  return `<svg viewBox="0 0 130 130" aria-hidden="true"><circle cx="65" cy="70" r="46" fill="${s}"/><path d="M19 64q4-44 46-44t46 44q-14-20-46-22-32 2-46 22z" fill="${h}"/>${i%2?`<circle cx="22" cy="40" r="12" fill="${h}"/><circle cx="108" cy="40" r="12" fill="${h}"/>`:''}<circle cx="49" cy="72" r="6" fill="#1d2b53"/><circle cx="81" cy="72" r="6" fill="#1d2b53"/><path d="M50 94q15 12 30 0" stroke="#1d2b53" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+}
+function survey(){
+  const done=P.k>=KIDS.length;
+  if(!done){
+    const [nm,f]=KIDS[P.k];
+    $('stage').innerHTML=`${kidFace(P.k)}<div class="bubble">Eu sou ${nm}. Eu prefiro ${FR[f][0].toLowerCase()}!</div><small>Amigo ${P.k+1} de ${KIDS.length}</small>`;
+  }else{
+    const max=Math.max(...P.c),win=FR[P.c.indexOf(max)][0];
+    $('stage').innerHTML=`<div class="bubble" style="max-width:none">Pesquisa completa!</div><p style="margin:14px 0 0;font-weight:700">Você coletou ${KIDS.length} respostas. A fruta mais escolhida foi <b>${win.toLowerCase()}</b>, com ${max} votos.</p><button type="button" class="again" id="redo">Fazer de novo</button>`;
+    $('redo').onclick=()=>{P.k=0;P.c=[0,0,0];$('m23').textContent='';survey();stars2()};
+  }
+  $('tboard').innerHTML=FR.map(([n,c],i)=>`<button type="button" class="trow" data-i="${i}" ${done?'disabled':''}><span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:${c};margin-right:6px"></span>${n}</span>${tally(P.c[i])}<output>${P.c[i]}</output></button>`).join('');
+  $('tboard').querySelectorAll('.trow').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,want=KIDS[P.k][1];
+    if(i===want){P.c[i]++;P.k++;$('m23').textContent=P.k>=KIDS.length?'Muito bem! Você anotou todas as respostas. Estrela ganha!':'Isso! Próximo amigo.';survey();stars2()}
+    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('m23').textContent=`Ops! Leia de novo o que ${KIDS[P.k][0]} disse.`}
+  });
+}
+
+function own(){
+  $('oqh').textContent=P.oq.trim()||'Sua pergunta';
+  $('oboard').innerHTML=P.oo.map((o,i)=>`<button type="button" class="trow" data-i="${i}" aria-label="Mais um para ${esc(o.trim()||'Resposta '+(i+1))}"><span>${esc(o.trim()||'Resposta '+(i+1))}</span>${tally(P.oc[i])}<output>${P.oc[i]}</output></button>`).join('');
+  $('oboard').querySelectorAll('.trow').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(P.oc[i]<25)P.oc[i]++;own()});
+  ownTable();ownCmp();ownGraph();window._os&&window._os();
+}
+$('oq').value=P.oq;P.oo.forEach((o,i)=>$('o'+i).value=o);
+$('oq').oninput=e=>{P.oq=e.target.value;own()};
+[0,1,2].forEach(i=>$('o'+i).oninput=e=>{P.oo[i]=e.target.value;own()});
+$('oreset').onclick=()=>{P.oc=[0,0,0];own()};
+
+pairs();ways();survey();own();stars2();
+
+/* ---------- Parada 3 ---------- */
+function ownTable(){
+  const el=$('ownt');if(!el)return;
+  const tot=P.oc.reduce((a,b)=>a+b,0);
+  if(!tot){el.innerHTML=`<p style="font-weight:700">Você ainda não marcou nenhum risquinho. <a href="#parada-2">Volte à Parada 2</a>, faça sua pesquisa e depois veja ela aparecer aqui!</p>`;return}
+  el.innerHTML=`<table class="dt"><caption>${esc(P.oq.trim()||'Minha pesquisa')}</caption><thead><tr><th>Resposta</th><th class="n">Quantidade</th></tr></thead><tbody>${P.oo.map((o,i)=>`<tr><td>${esc(o.trim()||'Resposta '+(i+1))}</td><td class="n">${P.oc[i]}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${tot}</td></tr></tfoot></table><p style="font-weight:700">Viu? Os risquinhos viraram números, e a linha de <b>total</b> mostra quantas pessoas você entrevistou.</p>`;
+}
+const PETS=[['Bolt','cachorro',3],['Mimi','gato',5],['Nemo','peixe',1],['Pipoca','coelho',2]];
+const HD=['Nome','Bicho','Idade (anos)'];
+const C1=[{o:[1,0,2],ok:0},{o:[2,1,0],ok:1},{o:[0,2,1],ok:2}];
+const TRIP=['A pé','Ônibus','Carro'];
+const NOTE=[0,1,2,1,0,1,2,0,1,1,2,0];
+const ROT=[-4,3,-2,5,-3,2,-5,4,-1,3,-4,2];
+const SP=[['Futebol',9],['Natação',6],['Vôlei',4],['Basquete',3]];
+const C3=[
+ {q:'Qual esporte teve mais votos?',o:['Natação','Futebol','Vôlei'],ok:1,why:'Futebol tem 9, o maior número da coluna de votos.'},
+ {q:'Quantas crianças escolheram natação?',o:['4','6','9'],ok:1,why:'Ache a linha da natação e olhe a coluna de votos: 6.'},
+ {q:'Qual esporte teve menos votos?',o:['Basquete','Vôlei','Natação'],ok:0,why:'Basquete tem 3, o menor número.'},
+ {q:'Quantas crianças votaram ao todo?',o:['9','18','22'],ok:2,why:'Somando a coluna toda: 9 + 6 + 4 + 3 = 22.'},
+ {q:'Quantos votos o futebol teve a mais que o vôlei?',o:['5','4','13'],ok:0,why:'9 − 4 = 5 votos a mais.'}];
+
+S.p3=S.p3||{};const Q=S.p3;
+Q.h=Q.h||{};Q.a=Q.a||{};Q.put=Q.put||[];if(Q.sel===undefined)Q.sel=-1;
+
+function stars3(){
+  const n=[C1.every((c,i)=>Q.h[i]===c.ok),Q.put.length===NOTE.length,Object.keys(Q.a).length===C3.length].filter(Boolean).length;
+  $('stars3').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[2]=n;drawMap();
+  if(n===3){$('bt3').textContent='Você ganhou o selo Organizador de Dados!';$('bp3').textContent='Agora você sabe o que são linhas, colunas e cabeçalho, sabe arrumar dados bagunçados e sabe achar respostas numa tabela.'}
+}
+
+function headers(){
+  $('ht').innerHTML=`<thead><tr>${C1.map((c,i)=>{const a=Q.h[i];return `<th>${a===c.ok?HD[c.ok]:'<span class="qh">?</span>'}</th>`}).join('')}</tr></thead><tbody>${PETS.map(r=>`<tr>${r.map(v=>`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('c1').innerHTML=C1.map((c,i)=>{
+    const a=Q.h[i];const st=a===undefined?'':(a===c.ok?'ok':'no');
+    return `<div class="card ${st}"><q>Coluna ${i+1}: ${PETS.map(r=>r[i]).join(', ')}</q><div class="row">${c.o.map(v=>`<button type="button" data-i="${i}" data-v="${v}">${HD[v]}</button>`).join('')}</div><div class="fb">${a===undefined?'':(a===c.ok?'<b>Isso!</b> O cabeçalho certo ajuda todo mundo a entender a coluna.':'<b>Quase!</b> Olhe de novo o que está escrito nessa coluna.')}</div></div>`}).join('');
+  const r=C1.filter((c,i)=>Q.h[i]===c.ok).length;
+  $('f1').textContent=r===C1.length?'Cabeçalho completo! Estrela ganha!':'';
+  $('c1').querySelectorAll('button').forEach(b=>b.onclick=()=>{Q.h[b.dataset.i]=+b.dataset.v;headers();stars3()});
+}
+
+function sorting(){
+  const left=NOTE.map((t,i)=>i).filter(i=>!Q.put.includes(i));
+  $('mess').innerHTML=left.length?left.map(i=>`<button type="button" class="chip${Q.sel===i?' sel':''}" data-i="${i}" style="transform:rotate(${ROT[i]}deg)">${TRIP[NOTE[i]]}</button>`).join(''):'<p style="margin:0;font-weight:800">Caderno vazio! Tudo arrumado.</p>';
+  const cnt=TRIP.map((t,k)=>Q.put.filter(i=>NOTE[i]===k).length);
+  $('bins').innerHTML=TRIP.map((t,k)=>`<button type="button" class="bin" data-k="${k}"><b>${t}</b><span class="in">${'<i></i>'.repeat(cnt[k])}</span><output>${cnt[k]}</output></button>`).join('');
+  const done=!left.length;
+  $('sorted').innerHTML=done?`<table class="dt"><caption>Como a turma vem para a escola</caption><thead><tr><th>Transporte</th><th class="n">Crianças</th></tr></thead><tbody>${TRIP.map((t,k)=>`<tr><td>${t}</td><td class="n">${cnt[k]}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td class="n">${NOTE.length}</td></tr></tfoot></table><p class="done">Pronto! A bagunça virou uma tabela. Estrela ganha!</p><button type="button" class="again" id="resort">Bagunçar de novo</button>`:'';
+  if(done)$('resort').onclick=()=>{Q.put=[];Q.sel=-1;$('m32').textContent='';sorting();stars3()};
+  $('mess').querySelectorAll('.chip').forEach(b=>b.onclick=()=>{Q.sel=+b.dataset.i;$('m32').textContent=`Agora toque na linha "${TRIP[NOTE[Q.sel]]}".`;sorting()});
+  $('bins').querySelectorAll('.bin').forEach(b=>b.onclick=()=>{
+    if(Q.sel<0){$('m32').textContent='Primeiro toque numa resposta do caderno.';return}
+    const k=+b.dataset.k;
+    if(NOTE[Q.sel]===k){Q.put.push(Q.sel);Q.sel=-1;$('m32').textContent='Isso! Pode pegar a próxima.';sorting();stars3()}
+    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('m32').textContent=`Ops! Essa resposta diz "${TRIP[NOTE[Q.sel]]}".`}
+  });
+}
+
+function reading(){
+  $('sp').innerHTML=SP.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('');
+  $('c3').innerHTML=C3.map((c,i)=>{
+    const a=Q.a[i];const st=a===undefined?'':(a===c.ok?'ok':'no');
+    return `<div class="card ${st}"><q>${c.q}</q><div class="row">${c.o.map((o,v)=>`<button type="button" data-i="${i}" data-v="${v}">${o}</button>`).join('')}</div><div class="fb">${a===undefined?'':`<b>${a===c.ok?'Isso!':'Quase!'}</b> ${c.why}`}</div></div>`}).join('');
+  const r=C3.filter((c,i)=>Q.a[i]===c.ok).length;
+  $('f3').textContent=Object.keys(Q.a).length===C3.length?`Você acertou ${r} de ${C3.length}. Estrela ganha!`:'';
+  $('c3').querySelectorAll('button').forEach(b=>b.onclick=()=>{Q.a[b.dataset.i]=+b.dataset.v;reading();stars3()});
+}
+
+headers();sorting();reading();ownTable();stars3();
+
+/* ---------- Parada 4 ---------- */
+function ownCmp(){
+  const el=$('ownc');if(!el)return;
+  const tot=P.oc.reduce((a,b)=>a+b,0);
+  if(!tot){el.innerHTML=`<p style="font-weight:700">Ainda não tem risquinhos na sua pesquisa. <a href="#parada-2">Volte à Parada 2</a> para coletar as respostas!</p>`;return}
+  const nm=i=>esc(P.oo[i].trim()||'Resposta '+(i+1));
+  const mx=Math.max(...P.oc),mn=Math.min(...P.oc);
+  const top=P.oc.map((v,i)=>v===mx?nm(i):null).filter(Boolean);
+  el.innerHTML=`<div class="big3">
+   <div><b>${top.join(' e ')}</b>${top.length>1?'empataram como moda: as respostas que mais apareceram.':`é a moda: a resposta que mais apareceu (${mx} ${mx===1?'vez':'vezes'}).`}</div>
+   <div><b>${mx-mn}</b>é a diferença entre a resposta mais votada e a menos votada (${mx} − ${mn}).</div>
+   <div><b>${tot}</b>pessoas responderam ao todo (${P.oc.join(' + ')}).</div></div>`;
+}
+const FIG=[['Ana',12],['Leo',7],['Bia',15],['Davi',9],['Mia',4]];
+const CP=[[2,1],[0,3],[3,4]];
+const SH=[0,1,0,2,0,1,3,0,2,1,0,2,0,1,3];
+const SHC=[['Vermelha','#ff5d5d'],['Azul','#3fb8f5'],['Verde','#5cc66b'],['Amarela','#ffd23f']];
+const DI=[3,5,3,1,6,3,2,5,3,4];
+const C43=[
+ {q:'Qual cor de camiseta aparece mais vezes?',o:['Azul','Vermelha','Verde'],ok:1,why:'São 6 vermelhas, 4 azuis, 3 verdes e 2 amarelas. A moda é vermelha!'},
+ {q:'Qual número o Dadinho tirou mais vezes?',o:['5','3','6'],ok:1,why:'O 3 saiu 4 vezes. O 5 saiu só 2 vezes, e o 6 só uma.'},
+ {q:'Quantas crianças foram ao passeio?',o:['12','15','13'],ok:1,why:'Somando todas as cores: 6 + 4 + 3 + 2 = 15 crianças.'}];
+const blocks=(n,x=0)=>'<span class="blocks">'+Array.from({length:n},(_,i)=>`<i${i>=n-x?' class="x"':''}></i>`).join('')+'</span>';
+
+S.p4=S.p4||{};const T=S.p4;
+T.ord=T.ord||[];T.d=T.d||{};T.m=T.m||{};
+
+function stars4(){
+  const n=[T.ord.length===FIG.length,CP.every(([a,b],i)=>T.d[i]===FIG[a][1]-FIG[b][1]),Object.keys(T.m).length===C43.length].filter(Boolean).length;
+  $('stars4').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[3]=n;drawMap();
+  if(n===3){$('bt4').textContent='Você ganhou o selo Mestre da Comparação!';$('bp4').textContent='Você sabe ordenar do maior para o menor, achar quanto a mais, somar o total e encontrar a moda. Agora está pronto para os gráficos!'}
+}
+
+function ranking(){
+  $('rank').innerHTML=FIG.map(([n,v],i)=>{const p=T.ord.indexOf(i);return `<button type="button" class="who${p>=0?' got':''}" data-i="${i}" ${p>=0?'disabled':''}>${p>=0?`<span class="pos">${p+1}º</span>`:''}<b>${n}</b>${blocks(v)}${v} figurinhas</button>`}).join('');
+  if(T.ord.length===FIG.length)$('m41').innerHTML=`<span class="done" style="display:block">Ordem certa: ${T.ord.map(i=>FIG[i][0]).join(', ')}. Estrela ganha!</span><button type="button" class="again" id="reord">Fazer de novo</button>`;
+  $('rank').querySelectorAll('.who:not(.got)').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,left=FIG.map((f,k)=>k).filter(k=>!T.ord.includes(k));
+    const best=left.reduce((a,k)=>FIG[k][1]>FIG[a][1]?k:a,left[0]);
+    if(i===best){T.ord.push(i);$('m41').textContent=T.ord.length<FIG.length?`Isso! ${FIG[i][0]} é o ${T.ord.length}º. Quem vem agora?`:'';ranking();stars4()}
+    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('m41').textContent=`Ainda tem alguém com mais figurinhas que ${FIG[i][0]}. Compare os quadradinhos!`}
+  });
+  const r=$('reord');if(r)r.onclick=()=>{T.ord=[];$('m41').textContent='';ranking();stars4()};
+}
+
+function diffs(){
+  $('c42').innerHTML=CP.map(([a,b],i)=>{
+    const [na,va]=FIG[a],[nb,vb]=FIG[b],d=va-vb,opts=[d-1,d,d+2].sort((x,y)=>(x*7)%5-(y*7)%5);
+    const got=T.d[i],st=got===undefined?'':(got===d?'ok':'no');
+    return `<div class="card ${st}"><q>Quantas figurinhas ${na} tem a mais que ${nb}?</q>
+     <div class="cmp"><div><span>${na}</span>${blocks(va,d)}</div><div><span>${nb}</span>${blocks(vb)}</div></div>
+     <div class="row">${opts.map(o=>`<button type="button" data-i="${i}" data-v="${o}">${o}</button>`).join('')}</div>
+     <div class="fb">${got===undefined?'':(got===d?`<b>Isso!</b> ${va} − ${vb} = ${d}. Juntos, eles têm ${va+vb} figurinhas.`:'<b>Quase!</b> Conte só os quadradinhos vermelhos.')}</div></div>`}).join('');
+  const ok=CP.every(([a,b],i)=>T.d[i]===FIG[a][1]-FIG[b][1]);
+  $('f42').textContent=ok?'Todas certas! Estrela ganha!':'';
+  $('c42').querySelectorAll('button').forEach(b=>b.onclick=()=>{T.d[b.dataset.i]=+b.dataset.v;diffs();stars4()});
+}
+
+function moda(){
+  $('shirts').innerHTML=SH.map((c,i)=>{const x=20+(i%8)*60+(i>=8?30:0),y=i<8?8:80;return `<g transform="translate(${x} ${y})"><circle cx="20" cy="12" r="11" fill="${SKIN[i%6]}" stroke="#1d2b53" stroke-width="2"/><path d="M4 30l8-6h16l8 6-4 8h-4v22H12V38H8z" fill="${SHC[c][1]}" stroke="#1d2b53" stroke-width="2" stroke-linejoin="round"/></g>`}).join('');
+  const pip={1:[[0,0]],2:[[-1,-1],[1,1]],3:[[-1,-1],[0,0],[1,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],5:[[-1,-1],[1,-1],[0,0],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]]};
+  $('dice').innerHTML=DI.map((d,i)=>{const x=8+(i%5)*98,y=i<5?4:58;return `<g transform="translate(${x} ${y})"><rect x="0" y="0" width="46" height="46" rx="10" fill="#fff" stroke="#1d2b53" stroke-width="3"/>${pip[d].map(([a,b])=>`<circle cx="${23+a*12}" cy="${23+b*12}" r="4.5" fill="#1d2b53"/>`).join('')}</g>`}).join('');
+  $('c43').innerHTML=C43.map((c,i)=>{
+    const a=T.m[i];const st=a===undefined?'':(a===c.ok?'ok':'no');
+    return `<div class="card ${st}"><q>${c.q}</q><div class="row">${c.o.map((o,v)=>`<button type="button" data-i="${i}" data-v="${v}">${o}</button>`).join('')}</div><div class="fb">${a===undefined?'':`<b>${a===c.ok?'Isso!':'Quase!'}</b> ${c.why}`}</div></div>`}).join('');
+  const r=C43.filter((c,i)=>T.m[i]===c.ok).length;
+  $('f43').textContent=Object.keys(T.m).length===C43.length?`Você acertou ${r} de ${C43.length}. Estrela ganha!`:'';
+  $('c43').querySelectorAll('button').forEach(b=>b.onclick=()=>{T.m[b.dataset.i]=+b.dataset.v;moda();stars4()});
+}
+
+ranking();diffs();moda();ownCmp();stars4();
+
+/* ---------- Parada 5 ---------- */
+function barChart(rows,max,min=0,step=1,h=220){
+  const ticks=[];for(let t=min;t<=max;t+=step)ticks.push(t);
+  const pct=v=>Math.max(0,(v-min)/(max-min)*100);
+  return `<div class="plot"><div class="yax" style="height:${h}px">${ticks.map(t=>`<span>${t}</span>`).join('')}</div>
+  <div class="area" style="height:${h}px">${ticks.slice(1).map(t=>`<div class="gl" style="bottom:${pct(t)}%"></div>`).join('')}${rows.map(([l,v,c])=>`<div class="col"><i style="height:${pct(v)}%;background:${c}"><b>${v}</b></i></div>`).join('')}</div></div>
+  <div class="xl">${rows.map(r=>`<span>${r[0]}</span>`).join('')}</div>`;
+}
+function ownGraph(){
+  const el=$('owng');if(!el)return;
+  const tot=P.oc.reduce((a,b)=>a+b,0);
+  if(!tot){el.innerHTML=`<p style="font-weight:700">Ainda não tem risquinhos na sua pesquisa. <a href="#parada-2">Volte à Parada 2</a> para coletar as respostas!</p>`;return}
+  const mx=Math.max(5,...P.oc),step=Math.ceil(mx/5),top=step*5;
+  const cols=['#ffd23f','#3fb8f5','#ff5d5d'];
+  el.innerHTML=`<div class="chart"><h4>${esc(P.oq.trim()||'Minha pesquisa')}</h4>${barChart(P.oo.map((o,i)=>[esc(o.trim()||'Resposta '+(i+1)),P.oc[i],cols[i]]),top,0,step)}</div><p style="font-weight:700">Título no alto, régua começando no zero e o nome embaixo de cada barra. Um gráfico de verdade!</p>`;
+}
+const FT=[['Banana',5,'#ffd23f'],['Maçã',4,'#ff5d5d'],['Uva',3,'#8e5cd9'],['Laranja',2,'#ff9f43']];
+const PK=[['Cachorro',8,'#c68a5a'],['Gato',6,'#9aa3b5'],['Coelho',4,'#f5d6b8'],['Peixe',2,'#ff9f43']];
+const C52=[
+ {q:'Quantos votos o gato teve?',o:['3','6','9'],ok:1,why:'São 3 figuras, e cada uma vale 2: 2 + 2 + 2 = 6.'},
+ {q:'Quantos votos o cachorro teve?',o:['4','8','10'],ok:1,why:'4 figuras de 2 votos: 8 votos.'},
+ {q:'O pássaro teve 4 votos. Quantas figuras ele ganharia?',o:['2','4','8'],ok:0,why:'Cada figura vale 2. Para 4 votos, bastam 2 figuras.'}];
+const C53=[
+ {q:'No gráfico A, parece que chocolate ganhou de lavada. É verdade?',o:['Sim, ganhou de muito','Não, foi só 1 voto a mais'],ok:1,why:'10 − 9 = 1. Foi quase empate!'},
+ {q:'O que deixou o gráfico A enganador?',o:['As cores das barras','A régua começa no 8, não no zero','O título'],ok:1,why:'Cortando a régua, uma diferença pequena parece enorme.'},
+ {q:'Qual gráfico mostra a verdade?',o:['Gráfico A','Gráfico B'],ok:1,why:'No B a régua começa no zero, e as barras ficam quase do mesmo tamanho, como os números.'}];
+const face=c=>`<svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="15" fill="${c}" stroke="#1d2b53" stroke-width="2.5"/><circle cx="12" cy="14" r="2.2" fill="#1d2b53"/><circle cx="22" cy="14" r="2.2" fill="#1d2b53"/><path d="M11 21q6 5 12 0" stroke="#1d2b53" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
+
+S.p5=S.p5||{};const V=S.p5;
+V.b=V.b||[0,0,0,0];V.p=V.p||{};V.l=V.l||{};
+
+function stars5(){
+  const n=[FT.every((f,i)=>V.b[i]===f[1]),Object.keys(V.p).length===C52.length,Object.keys(V.l).length===C53.length].filter(Boolean).length;
+  $('stars5').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[4]=n;drawMap();
+  if(n===3){$('bt5').textContent='Você ganhou o selo Artista dos Gráficos!';$('bp5').textContent='Você sabe montar e ler gráficos de barras e pictogramas, entende a legenda e não cai em gráfico enganador!'}
+}
+function build(){
+  $('ft').innerHTML=FT.map(([n,v])=>`<tr><td>${n}</td><td class="n">${v}</td></tr>`).join('');
+  $('build').innerHTML=barChart(FT.map((f,i)=>[f[0],V.b[i],f[2]]),6)+`<div class="ctl">${FT.map((f,i)=>`<div><button type="button" data-i="${i}" data-d="-1" aria-label="Descer ${f[0]}">−</button><button type="button" data-i="${i}" data-d="1" aria-label="Subir ${f[0]}">+</button></div>`).join('')}</div>`;
+  const ok=FT.every((f,i)=>V.b[i]===f[1]);
+  $('f51').textContent=ok?'Igualzinho à tabela! Estrela ganha!':'';
+  $('build').querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;V.b[i]=Math.max(0,Math.min(6,V.b[i]+ +b.dataset.d));build();stars5()});
+}
+function quizList(el,doneEl,items,st,rerender){
+  $(el).innerHTML=items.map((c,i)=>{
+    const a=st[i];const k=a===undefined?'':(a===c.ok?'ok':'no');
+    return `<div class="card ${k}"><q>${c.q}</q><div class="row">${c.o.map((o,v)=>`<button type="button" data-i="${i}" data-v="${v}">${o}</button>`).join('')}</div><div class="fb">${a===undefined?'':`<b>${a===c.ok?'Isso!':'Quase!'}</b> ${c.why}`}</div></div>`}).join('');
+  const r=items.filter((c,i)=>st[i]===c.ok).length;
+  $(doneEl).textContent=Object.keys(st).length===items.length?`Você acertou ${r} de ${items.length}. Estrela ganha!`:'';
+  $(el).querySelectorAll('button').forEach(b=>b.onclick=()=>{st[b.dataset.i]=+b.dataset.v;rerender();stars5()});
+}
+function picto(){
+  $('pic').innerHTML=PK.map(([n,v,c])=>`<div><span style="display:block">${n}</span><span>${face(c).repeat(v/2)}</span></div>`).join('');
+  $('key').innerHTML=`${face('#fff')} = 2 votos`;
+  quizList('c52','f52',C52,V.p,picto);
+}
+function lies(){
+  const d=[['Chocolate',10,'#8a5a3b'],['Morango',9,'#ff7aa8']];
+  $('lies').innerHTML=`<div class="chart"><h4>Gráfico A</h4>${barChart(d,10,8,1,180)}</div><div class="chart"><h4>Gráfico B</h4>${barChart(d,10,0,2,180)}</div>`;
+  quizList('c53','f53',C53,V.l,lies);
+}
+build();picto();lies();ownGraph();stars5();
+
+/* ---------- Parada 6 ---------- */
+const PLAY=[['Balanço',12,'#3fb8f5'],['Escorregador',8,'#ff5d5d'],['Gangorra',3,'#5cc66b']];
+const C61=[
+ {q:'Qual frase conta a verdade?',o:['O escorregador é o brinquedo mais legal','O balanço foi o mais usado, com 12 crianças','A gangorra é azul'],ok:1,why:'O gráfico mostra quantas crianças usaram, não qual é mais legal. E a cor da gangorra nem está nos dados!'},
+ {q:'Qual frase exagera?',o:['A gangorra teve 3 crianças','Ninguém gosta da gangorra','O escorregador ficou em segundo'],ok:1,why:'3 crianças usaram a gangorra. Dizer "ninguém" é exagero!'},
+ {q:'Com esses dados, qual seria uma boa decisão para a escola?',o:['Colocar mais um balanço','Tirar todos os brinquedos','Pintar o parquinho de roxo'],ok:0,why:'Tem muita gente querendo balançar. Mais um balanço diminui a fila!'}];
+const STORY=[
+ ['Pergunta','Que tipo de livro a turma mais pega na biblioteca?'],
+ ['Dados','Durante um mês, anotamos cada livro emprestado e fizemos uma tabela e um gráfico.'],
+ ['Descoberta','Os gibis foram os mais pegos: 30 de 50 empréstimos.'],
+ ['Decisão','Vamos pedir para a biblioteca comprar mais gibis.']];
+const SHOW=[2,0,3,1];
+S.p6=S.p6||{};const W=S.p6;
+W.q=W.q||{};W.ord=W.ord||[];W.dec=W.dec||'';if(W.pick===undefined)W.pick=-1;
+
+function stars6(){
+  const n=[Object.keys(W.q).length===C61.length,W.ord.length===STORY.length,W.pick===0&&W.dec.trim().length>=4].filter(Boolean).length;
+  $('stars6').innerHTML=[0,1,2].map(i=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7L12 17.8 5.8 21.2l1.3-7L2 9.4l7-.9z" fill="${i<n?'#ffd23f':'#e3e9f3'}" stroke="#1d2b53" stroke-width="1.5"/></svg>`).join('')+`<span>${n} de 3</span>`;PROG[5]=n;drawMap();
+  if(n===3){$('bt6').textContent='Você ganhou o selo Contador de Histórias!';$('bp6').textContent='Você sabe transformar dados numa história verdadeira, sem exagero, que ajuda as pessoas a decidir.'}
+  cert();
+}
+function cert(){
+  const SEL=['Caçador de Dados','Repórter de Dados','Organizador de Dados','Mestre da Comparação','Artista dos Gráficos','Contador de Histórias'];
+  const all=PROG.every(p=>p===3),got=PROG.filter(p=>p===3).length;
+  $('cert').innerHTML=all?`<h3>Certificado de Cientista de Dados Mirim</h3><p>Você completou toda a Trilha dos Dados e ganhou os 6 selos. Agora você sabe fazer perguntas, coletar, organizar, comparar, desenhar gráficos e contar histórias com dados!</p><div class="selos">${SEL.map(t=>`<span class="won">${t}</span>`).join('')}</div><p style="font-weight:800">Parabéns, cientista!</p>`
+   :`<h3>Certificado de Cientista de Dados Mirim</h3><p>Ganhe os 6 selos da trilha para liberar o seu certificado. Você já tem ${got} de 6.</p><div class="selos">${SEL.map((t,i)=>`<span class="${PROG[i]===3?'won':''}">${t}</span>`).join('')}</div>`;
+}
+function play(){
+  $('play').innerHTML=barChart(PLAY,12,0,3);
+  quizList('c61','f61',C61,W.q,play);
+  stars6();
+}
+function steps(){
+  $('steps').innerHTML=SHOW.map(i=>{const p=W.ord.indexOf(i);return `<button type="button" class="step${p>=0?' got':''}" data-i="${i}" ${p>=0?'disabled':''}>${p>=0?`<span class="pos">${p+1}. ${STORY[i][0]}</span>`:''}${STORY[i][1]}</button>`}).join('');
+  if(W.ord.length===STORY.length)$('m62').innerHTML=`<span class="done" style="display:block">História completa: pergunta, dados, descoberta e decisão. Estrela ganha!</span><button type="button" class="again" id="restep">Fazer de novo</button>`;
+  $('steps').querySelectorAll('.step:not(.got)').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,want=W.ord.length;
+    if(i===want){W.ord.push(i);$('m62').textContent=W.ord.length<STORY.length?`Isso! Essa é a ${STORY[i][0].toLowerCase()}. E agora?`:'';steps();stars6()}
+    else{b.classList.remove('bad');void b.offsetWidth;b.classList.add('bad');$('m62').textContent=`Ainda não. Agora vem a parte "${STORY[want][0]}".`}
+  });
+  const r=$('restep');if(r)r.onclick=()=>{W.ord=[];$('m62').textContent='';steps();stars6()};
+}
+function storyData(){
+  const tot=P.oc.reduce((a,b)=>a+b,0);
+  if(tot)return{mine:true,q:P.oq.trim()||'Minha pesquisa',names:P.oo.map((o,i)=>o.trim()||'Resposta '+(i+1)),c:P.oc.slice()};
+  return{mine:false,q:'Qual é a sua fruta preferida?',names:['Banana','Maçã','Uva'],c:[5,4,3]};
+}
+function ownStory(){
+  const d=storyData(),idx=[0,1,2].sort((a,b)=>d.c[b]-d.c[a]),[a0,a1,a2]=idx,c=d.c,n=i=>d.names[i];
+  let opts;
+  if(c[a0]===c[a2])opts=[`Deu empate! Cada resposta teve ${c[a0]} ${c[a0]===1?'voto':'votos'}.`,`${n(a0)} ganhou disparado.`,`${n(a2)} não teve nenhum voto.`];
+  else opts=[c[a0]===c[a1]?`${n(a0)} e ${n(a1)} empataram em primeiro, com ${c[a0]} votos cada.`:`${n(a0)} foi a resposta mais escolhida, com ${c[a0]} ${c[a0]===1?'voto':'votos'}.`,`${n(a2)} foi a resposta mais escolhida.`,`Todas as respostas tiveram o mesmo número de votos.`];
+  const order=[1,0,2];
+  $('srcnote').innerHTML=d.mine?'Vamos transformar a sua pesquisa da Parada 2 num cartaz.':'Você ainda não fez sua pesquisa na <a href="#parada-2">Parada 2</a>, então vamos usar a pesquisa de frutas da turma do Dadinho. Depois, volte e faça a sua!';
+  $('c63').innerHTML=`<div class="card ${W.pick<0?'':W.pick===0?'ok':'no'}"><q>Escolha a frase verdadeira, sem exagero:</q><div class="row" style="flex-direction:column">${order.map(v=>`<button type="button" data-v="${v}">${esc(opts[v])}</button>`).join('')}</div><div class="fb">${W.pick<0?'':W.pick===0?'<b>Isso!</b> Essa frase é verdadeira de acordo com os seus dados.':'<b>Quase!</b> Olhe o gráfico do cartaz e confira os números.'}</div></div>`;
+  $('c63').querySelectorAll('button').forEach(b=>b.onclick=()=>{W.pick=+b.dataset.v;ownStory();stars6()});
+  const top=Math.max(5,...c),step=Math.ceil(top/5);
+  $('poster').innerHTML=`<span class="lab">Pergunta</span><h4>${esc(d.q)}</h4>
+   <span class="lab">Dados</span><div>${barChart(d.names.map((x,i)=>[esc(x),c[i],['#ffd23f','#3fb8f5','#ff5d5d'][i]]),step*5,0,step,170)}</div>
+   <span class="lab">Descoberta</span><p>${W.pick===0?esc(opts[0]):'Escolha a frase verdadeira acima.'}</p>
+   <span class="lab">Decisão</span><p>${W.dec.trim()?esc(W.dec.trim()):'Escreva sua decisão acima.'}</p>`;
+  W._txt=`Pergunta: ${d.q}\nDados: ${d.names.map((x,i)=>x+' = '+c[i]).join(', ')}\nDescoberta: ${W.pick===0?opts[0]:''}\nDecisão: ${W.dec.trim()}`;
+}
+$('dec').value=W.dec;
+$('dec').oninput=e=>{W.dec=e.target.value;ownStory();stars6()};
+$('copy').onclick=()=>{try{navigator.clipboard.writeText(W._txt||'').then(()=>$('m63').textContent='História copiada! Cole numa mensagem para mostrar para alguém.',()=>$('m63').textContent='Não deu para copiar neste aparelho.')}catch(e){$('m63').textContent='Não deu para copiar neste aparelho.'}};
+let wipeArm=false;
+$('wipe').onclick=()=>{
+  if(!wipeArm){wipeArm=true;$('wipe').textContent='Tem certeza? Toque de novo para apagar';$('wipem').textContent='Isso apaga todas as estrelas e pesquisas deste aparelho.';return}
+  try{localStorage.removeItem(KEY)}catch(e){}
+  for(const k of Object.keys(S))delete S[k];
+  location.hash='inicio';location.reload();
+};
+window._os=ownStory;
+play();steps();ownStory();stars6();
+
+/* ---------- Uma parada por vez ---------- */
+const NAMES=['O que é um dado?','Perguntar e coletar','Organizar em tabela','Contar e comparar','Gráficos','Contar uma história'];
+document.querySelectorAll('.stop').forEach((d,k)=>{
+  const top=document.createElement('nav');top.className='pager';top.setAttribute('aria-label','Navegação da parada');
+  top.innerHTML=`<a href="#inicio">← Mapa da trilha</a><span class="prog">${[0,1,2,3,4,5].map(i=>`<i class="${i<=k?'on':''}"></i>`).join('')}<span style="margin-left:6px">Parada ${k+1} de 6</span></span>`;
+  d.prepend(top);
+  const bot=document.createElement('nav');bot.className='pager';bot.setAttribute('aria-label','Outras paradas');
+  bot.innerHTML=(k>0?`<a href="#parada-${k}">← ${NAMES[k-1]}</a>`:'<a href="#inicio">← Mapa da trilha</a>')+(k<5?`<a class="fwd" href="#parada-${k+2}">${NAMES[k+1]} →</a>`:'');
+  d.append(bot);
+});
+function route(){
+  const h=location.hash.slice(1),v=/^parada-[1-6]$/.test(h)?h:'inicio';
+  document.querySelectorAll('.stop').forEach(d=>d.hidden=d.id!==v);
+  if(v==='parada-6')cert();
+  $('inicio').hidden=v!=='inicio';$('adultos').hidden=v!=='inicio';
+  if(h==='adultos')$('adultos').scrollIntoView();else scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
