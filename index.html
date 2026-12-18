@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Trilha dos Dados</title>
-<meta name="claude:search" content="Site educacional que ensina dados para crianças numa trilha ilustrada com o mascote Dadinho. O mapa da trilha é o menu e cada parada abre sozinha, com atividades interativas: o que é um dado, perguntar e coletar com risquinhos, organizar em tabela, contar e comparar (moda) e gráficos de barras e pictogramas. Visual infantil colorido, claro, em azul, amarelo e coral.">
+<meta name="claude:search" content="Site educacional que ensina dados para crianças numa trilha ilustrada com o mascote Dadinho. O mapa da trilha é o menu e cada parada abre sozinha, com atividades interativas: o que é um dado, perguntar e coletar com risquinhos, organizar em tabela, contar e comparar (moda) e gráficos de barras e pictogramas. Na página inicial o mascote anima, acena e fala ao ser tocado, com nuvens, sol e trilha em movimento. Visual infantil colorido, claro, em azul, amarelo e coral.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,41 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
 .go:active{transform:translateY(3px);box-shadow:0 2px 0 #d9a800}
 .map{width:100%;height:auto;display:block}
 @media(max-width:820px){.hero{grid-template-columns:1fr}.nav nav{display:none}}
+.top{position:relative;overflow:hidden}
+.hero>div:first-child>*{animation:up .7s both}
+.hero h1{animation-delay:.1s}.hero p{animation-delay:.25s}.hero a{animation-delay:.4s}
+.go{animation:nudge 4s 2s ease-in-out infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes nudge{0%,86%,100%{transform:none}90%{transform:rotate(-3deg) scale(1.05)}94%{transform:rotate(3deg) scale(1.05)}}
+.bits{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bits svg{position:absolute;bottom:-60px;width:34px;height:34px;opacity:.55;animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-560px) rotate(40deg);opacity:0}}
+.mapbox{position:relative}
+.hero{position:relative;z-index:1}
+#dino{transform-box:fill-box;transform-origin:50% 100%}
+.cloud{animation:drift ease-in-out infinite alternate}
+@keyframes drift{to{transform:translateX(40px)}}
+.rays{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.march{animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-24}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.6s ease-out infinite}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(1.9);opacity:0}}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.shadow{transform-box:fill-box;transform-origin:center;animation:shadow 2.6s ease-in-out infinite}
+@keyframes shadow{50%{transform:scale(.78);opacity:.18}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+@keyframes blink{0%,92%,100%{transform:none}95%{transform:scaleY(.1)}}
+.wave{transform-box:fill-box;transform-origin:0% 100%;animation:wave 2.2s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-28deg)}80%{transform:rotate(12deg)}}
+.hop{animation:hop .6s ease-out}
+@keyframes hop{40%{transform:translateY(-34px) rotate(-8deg)}70%{transform:translateY(0) scaleY(.9)}}
+.say{position:absolute;width:max-content;max-width:220px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 12px;font-weight:800;font-size:15px;line-height:1.3;transform:translate(-78%,-100%);transition:opacity .3s,transform .3s;pointer-events:none}
+.say::after{content:"";position:absolute;right:16%;bottom:-11px;width:16px;height:16px;background:#fff;border-right:3px solid var(--ink);border-bottom:3px solid var(--ink);transform:rotate(45deg)}
+.say.off{opacity:0;transform:translate(-78%,-88%)}
+.poke{position:absolute;width:15%;aspect-ratio:1;transform:translate(-50%,-92%);background:none;border-radius:50%;min-height:44px;padding:0;cursor:pointer}
+.buddy>svg{animation:bob 3s ease-in-out infinite}
 </style>
 <header class="top">
   <div class="nav">
@@ -44,21 +79,40 @@ html{scroll-behavior:smooth;scroll-padding-top:20px}
     </a>
     <nav><a href="#inicio">Mapa da trilha</a><a href="#adultos">Para pais e professores</a></nav>
   </div>
+  <div class="bits" aria-hidden="true" id="bits"></div>
   <div class="hero" id="inicio">
     <div>
       <h1>Vamos aprender a pensar com dados!</h1>
       <p>Siga a trilha com o Dadinho. Em cada parada tem uma descoberta, um desafio e uma estrela para ganhar.</p>
       <a href="#parada-1"><button class="go" type="button" tabindex="-1">Começar a trilha</button></a>
     </div>
+    <div class="mapbox">
     <svg class="map" id="trilha" viewBox="0 0 620 400" role="img" aria-label="Mapa da trilha com seis paradas">
       <path d="M0 330 Q150 290 310 320 T620 300 V400 H0Z" fill="#5cc66b"/>
       <path d="M0 360 Q200 330 400 365 T620 350 V400 H0Z" fill="#45ad55"/>
+      <g class="rays" stroke="#ffd23f" stroke-width="6" stroke-linecap="round"><path d="M560 6v12M560 102v12M506 60h12M602 60h12M522 22l8 8M590 90l8 8M598 22l-8 8M530 90l-8 8"/></g>
       <circle cx="560" cy="60" r="34" fill="#ffd23f"/>
-      <g fill="#fff" opacity=".9"><ellipse cx="120" cy="60" rx="46" ry="16"/><ellipse cx="150" cy="48" rx="30" ry="16"/><ellipse cx="400" cy="40" rx="38" ry="13"/></g>
+      <g fill="#fff" opacity=".9"><g class="cloud" style="animation-duration:9s"><ellipse cx="120" cy="60" rx="46" ry="16"/><ellipse cx="150" cy="48" rx="30" ry="16"/></g><g class="cloud" style="animation-duration:13s;animation-delay:-4s"><ellipse cx="400" cy="40" rx="38" ry="13"/></g></g>
       <g fill="#2e8f45"><circle cx="40" cy="300" r="22"/><circle cx="590" cy="250" r="20"/><circle cx="330" cy="215" r="16"/></g>
-      <path d="M70 330 Q200 345 250 285 T170 205 Q120 150 260 140 T430 170 Q520 190 500 120 T560 70" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>
+      <path class="march" d="M70 330 Q200 345 250 285 T170 205 Q120 150 260 140 T430 170 Q520 190 500 120 T560 70" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-dasharray="2 22"/>
       <g id="stops"></g>
+      <g transform="translate(500 392) scale(1.15)" aria-hidden="true">
+        <ellipse class="shadow" cx="0" cy="0" rx="30" ry="6" fill="#1d2b53" opacity=".3"/>
+        <g class="bob"><g id="dino">
+          <path d="M-14 -8v-12M14 -8v-12" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <path d="M-22 -4h14M8 -4h14" stroke="#1d2b53" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-32 -50l-12 12" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <path class="wave" d="M32 -50l14 -16" stroke="#1d2b53" stroke-width="5" stroke-linecap="round"/>
+          <rect x="-34" y="-86" width="68" height="66" rx="18" fill="#fff" stroke="#1d2b53" stroke-width="5"/>
+          <g class="blink"><circle cx="-13" cy="-58" r="5.5" fill="#1d2b53"/><circle cx="13" cy="-58" r="5.5" fill="#1d2b53"/></g>
+          <circle cx="-23" cy="-44" r="5" fill="#ff5d5d" opacity=".5"/><circle cx="23" cy="-44" r="5" fill="#ff5d5d" opacity=".5"/>
+          <path d="M-13 -42q13 11 26 0" stroke="#1d2b53" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+        </g></g>
+      </g>
     </svg>
+    <button type="button" class="poke" id="poke" style="left:80.6%;top:98%" aria-label="Tocar no Dadinho"></button>
+    <div class="say off" id="say" aria-live="polite" style="left:80.6%;top:69%"></div>
+    </div>
   </div>
 </header>
 
@@ -822,10 +876,12 @@ const $=id=>document.getElementById(id);
 const STOPS=[[70,330,'O que é um dado?','start'],[250,285,'Perguntar e coletar','end'],[170,205,'Organizar em tabela','start'],[300,148,'Contar e comparar','end'],[430,170,'Gráficos','start'],[560,70,'Contar uma história','end']];
 const PROG=[0,0,0,0,0,0];
 function drawMap(){
+ const cur=PROG.findIndex(p=>p<3);
  $('stops').innerHTML=STOPS.map(([x,y,t,a],i)=>{
   const on=i<6,ok=PROG[i]===3;
   const tx=a==='end'?x-30:x+30;
   return `<g${on?` style="cursor:pointer" onclick="location.hash='parada-${i+1}'"`:''}>
+  ${i===cur?`<circle class="pulse" cx="${x}" cy="${y}" r="24" fill="none" stroke="#fff" stroke-width="5"/>`:''}
   <circle cx="${x}" cy="${y}" r="24" fill="${ok?'#2e8f45':on?'#ffd23f':'#fff'}" stroke="#1d2b53" stroke-width="4"/>
   ${ok?`<path d="M${x-10} ${y}l7 7 13-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<text x="${x}" y="${y+8}" text-anchor="middle" font-family="Baloo 2" font-weight="800" font-size="24" fill="#1d2b53">${i+1}</text>`}
   <text x="${tx}" y="${y+7}" text-anchor="${a}" font-family="Nunito" font-weight="800" font-size="21" fill="#1d2b53" opacity="${on?1:.7}">${t}</text></g>`}).join('');
@@ -1280,6 +1336,28 @@ function route(){
   if(h==='adultos')$('adultos').scrollIntoView();else scrollTo(0,0);
 }
 addEventListener('hashchange',route);route();
+
+/* ---------- Página inicial animada ---------- */
+{
+const B=[
+ '<svg viewBox="0 0 34 34"><rect x="3" y="18" width="7" height="13" rx="2" fill="#fff"/><rect x="13" y="10" width="7" height="21" rx="2" fill="#fff"/><rect x="23" y="4" width="7" height="27" rx="2" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="14" fill="#fff"/><path d="M17 17V3a14 14 0 0 1 12 21z" fill="#ffd23f"/></svg>',
+ '<svg viewBox="0 0 34 34"><path d="M17 2l4.6 9.6 10.4 1.4-7.6 7.2 1.9 10.4L17 25.6 7.7 30.6l1.9-10.4L2 13l10.4-1.4z" fill="#fff"/></svg>',
+ '<svg viewBox="0 0 34 34"><rect x="3" y="3" width="28" height="28" rx="8" fill="#fff"/><circle cx="11" cy="11" r="3" fill="#3fb8f5"/><circle cx="23" cy="23" r="3" fill="#3fb8f5"/><circle cx="17" cy="17" r="3" fill="#3fb8f5"/></svg>',
+ '<svg viewBox="0 0 34 34"><path d="M5 5v24h24" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M10 22l6-7 5 4 7-10" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'];
+const pos=[[4,0,14],[16,5,18],[30,2,16],[46,7,20],[58,3,15],[70,6,19],[84,1,17],[94,4,21]];
+$('bits').innerHTML=pos.map(([l,d,t],i)=>B[i%B.length].replace('<svg ',`<svg style="left:${l}%;animation-duration:${t}s;animation-delay:-${d*2}s" `)).join('');
+const FACTS=['Sabia? Contar balões já é coletar dados!','Toda pesquisa começa com uma boa pergunta.','Moda é o que aparece mais vezes.','Gráfico com a régua fora do zero pode enganar!','Uma tabela é uma caixa organizadora de dados.'];
+let k=0,t;
+const line=()=>{const c=PROG.findIndex(p=>p<3);if(c<0)return 'Você completou a trilha! Parabéns, cientista de dados!';const n=PROG.filter(p=>p===3).length;return n?`Você já tem ${n} de 6 selos. Próxima parada: ${NAMES[c]}!`:'Oi! Eu sou o Dadinho. Bora começar pela parada 1?'};
+const say=(txt,ms=5200)=>{const b=$('say');b.textContent=txt;b.classList.remove('off');clearTimeout(t);t=setTimeout(()=>b.classList.add('off'),ms)};
+$('poke').onclick=()=>{
+  const d=$('dino');d.classList.remove('hop');void d.getBoundingClientRect();d.classList.add('hop');
+  say(k++%2?FACTS[(k>>1)%FACTS.length]:line());
+};
+addEventListener('hashchange',()=>{if(!location.hash.slice(1).startsWith('parada'))setTimeout(()=>say(line()),600)});
+setTimeout(()=>say(line()+' Toque em mim!',6500),900);
+}
 }
 </script>
 </body>
